@@ -1,5 +1,5 @@
 ### PCAP
- * Obtain BLT/linktype from libPCAP devs for BTBB
+ * Obtain DLT/linktype from libPCAP devs for BTBB
  * Define format for including meta-data (using PPI)
  * Move Wireshark plugins to Wireshark repo
  * Add pcap support to ubertooth tools (currently only in kismet) by moving it to libbtbb
