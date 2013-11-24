@@ -13,6 +13,7 @@
  * Binary packages for both libbtbb and ubertooth - rpm, deb, others?
  * More frequent releases - requires better testing of code in git and separation of half-implemented features. This is more about process than an actionable todo item.
  * Add uninstall to Makefile
+ * Add WICD headers to support windows users (requires switch to libusbx)
 
 ### GR-Bluetooth
  * Finish migration to libbtbb
