@@ -17,6 +17,8 @@ Here we contemplate five areas of receiver metadata to assist in packet classifi
 # whether the remainder of the packet is de-whitened
 # packet-level error-checking already performed (CRC, HEC, MIC)
 
+Since the current ubertooth can recover BR and LE packets, but not EDR payloads, there is also a need to indicate whether the EDR data is present in the packet capture.
+
 = Proposed DLTs =
 Common to the following pseudoheaders:
 * mandatory fields:
@@ -31,7 +33,7 @@ The remaining fields are specific to the BR/EDR and LE capture process, includin
 
 == <tt>DLT_BLUETOOTH_BREDR_BB</tt> ==
 * only covers BR/EDR baseband packets, Bluetooth spec Vol.2 Part B
-* each packet includes a packed pseudoheader described below, followed by the BR/EDR link-layer packet excluding the preamble 
+* each packet includes a packed pseudoheader described below, followed by the BR/EDR link-layer packet excluding the preamble
 
 <pre>
 typedef struct _pcap_bluetooth_bredr_bb_header {
@@ -51,7 +53,8 @@ typedef struct _pcap_bluetooth_bredr_bb_header {
                            bit3 indicates rssi valid,
                            bit4 indicates ns valid;
                            bit5 indicates the sync word was whitelisted/matched,
-                           bit6-bit7 is reserved,
+                           bit6 indicates the payload was captured,
+                           bit7 is reserved,
                            bit8 indicates HEC was checked,
                            bit9 indicates HEC check passed,
                            bit10 indicates payload MIC was checked,
