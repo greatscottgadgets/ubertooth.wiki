@@ -1,0 +1,80 @@
+= Overview =
+PCAP files store a sequence of packets of a single link type.  Published link types are [http://www.tcpdump.org/linktypes.html here].
+
+Early versions of libbtbb and ubertooth saved PCAP files with the DLT_PPI format, which was expedient but is considered deprecated by the libpcap folks.  Best practice is to allocate a DLT for a particular link-layer and define a pseudo-header for that DLT that precedes each packet in the file.  This article is a place to collect such a proposal.
+
+It is possible, and somewhat consistent with DLT_BLUETOOTH_HCI_H4_WITH_PHDR, to allocate a single DLT_BLUETOOTH_LL to indicate any Bluetooth capture (BR/EDR or LE).  However, so far the preference has been to have separate DLT's for BR/EDR and LE.
+
+Since the PCAP has general applicability to packet capture, it makes sense to provide a vendor-neutral, generic view of Bluetooth capture here.  That way, the DLTs can be applied to current and future versions ob both ubertooth and gr-bluetooth, and potentially other capture tools as well.
+
+= Proposed DLTs =
+Common to the following pseudoheaders:
+* mandatory fields:
+** a <tt>rf_channel</tt> field, although channels differ between BR/EDR and LE
+** a <tt>flags</tt> field that indicates which optional fields are present and other boolean metadata
+* optional fields:
+** <tt>signal power</tt> and <tt>noise power</tt>, probably used by more sophisticated capture tools
+** <tt>rssi</tt>, a convenient way to provide a hardware-specific signal strength metric
+
+== <tt>DLT_BLUETOOTH_BREDR_BB</tt> ==
+* only covers BR/EDR baseband packets, Bluetooth spec Vol.2 Part B
+* each packet includes a packed pseudoheader described below, followed by the BR/EDR link-layer packet excluding the preamble 
+
+<pre>
+typedef struct _pcap_bluetooth_bredr_ll_header {
+        uint8_t rf_channel; /* 0-78 as per spec vol 2, Part A, Section 2 */
+        int8_t signal_power; /* dBm */
+        int8_t noise_power; /* dBm */
+        uint8_t rssi; /* 0-100 */
+        uint8_t payload_rate; /* 1=GFSK(BR), 2=pi/4-DQPSK, 3=8DPSK */
+        int8_t corrected_header_bits; /* number of corrected bits in header, 
+                                         negative indicates captured packet header data is unreliable */
+        int16_t corrected_payload_bits; /* number of corrected bits in payload,
+                                           negative indicates captured packet payload data is unreliable */
+        int16_t ns; /* nanosecond offset to PCAP timestamp */
+        uint16_t flags; /* bit0 indicates signal power valid,
+                           bit1 indicates noise power valid,
+                           bit2 indicates rssi valid,
+                           bit3 indicates ns valid;
+                           bit4 indicates the sync word was whitelisted/matched,
+                           bit5-bit7 reserved,
+                           bit8 indicates HEC was checked,
+                           bit9 indicates HEC check passed,
+                           bit10 indicates payload MIC was checked,
+                           bit11 indicates payload MIC check passed,
+                           bit12 indicates payload CRC was checked,
+                           bit13 indicates payload CRC check passed,
+                           bit14-bit15 reserved
+                        */
+} pcap_bluetooth_bredr_ll_header;
+</pre>
+
+== <tt>DLT_BLUETOOTH_LE_LL_WITH_PHDR</tt> ==
+* supplements DLT_BLUETOOTH_LE_LL which already exists but is not used
+* only covers LE link layer packets, Bluetooth spec Vol.6 Part B
+* each packet includes a packed pseudoheader described below, followed by the LE link-layer packet excluding the preamble
+
+<pre>
+typedef struct _pcap_bluetooth_le_ll_header {
+        uint8_t rf_channel; /* 0-39 as per spec vol 6, Part A, section 2 */
+        int8_t signal_power; /* dBm */
+        int8_t noise_power; /* dBm */
+        uint8_t rssi; /* 0-100 */
+        uint8_t access_address_offenses; /* number of violations */
+        uint8_t reserved8;
+        int16_t ns; /* nanosecond offset to PCAP timestamp */
+        uint16_t flags; /* bit0 indicates signal power valid,
+                           bit1 indicates noise power valid,
+                           bit2 indicates rssi valid,
+                           bit3 indicates ns valid,
+                           bit4 indicates the access address was whitelisted/matched,
+                           bit5 indicates access_address_offenses valid,
+                           bit6-bit7 reserved,
+                           bit8 indicates the PDU CRC was checked,
+                           bit9 indicates the PDU CRC check passed,
+                           bit10 indicates payload MIC was checked,
+                           bit11 indicates payload MIC check passed,
+                           bit12-bit15 reserved
+                         */
+} pcap_bluetooth_le_ll_header;
+</pre>
