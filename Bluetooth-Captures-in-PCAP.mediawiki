@@ -34,7 +34,7 @@ The remaining fields are specific to the BR/EDR and LE capture process, includin
 * each packet includes a packed pseudoheader described below, followed by the BR/EDR link-layer packet excluding the preamble 
 
 <pre>
-typedef struct _pcap_bluetooth_bredr_ll_header {
+typedef struct _pcap_bluetooth_bredr_bb_header {
         uint8_t rf_channel; /* 0-78 as per spec vol 2, Part A, Section 2 */
         int8_t signal_power; /* dBm */
         int8_t noise_power; /* dBm */
@@ -60,7 +60,7 @@ typedef struct _pcap_bluetooth_bredr_ll_header {
                            bit13 indicates payload CRC check passed,
                            bit14-bit15 reserved
                         */
-} pcap_bluetooth_bredr_ll_header;
+} pcap_bluetooth_bredr_bb_header;
 </pre>
 
 == <tt>DLT_BLUETOOTH_LE_LL_WITH_PHDR</tt> ==
