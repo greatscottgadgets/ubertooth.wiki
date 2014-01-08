@@ -7,6 +7,16 @@ It is possible, and somewhat consistent with DLT_BLUETOOTH_HCI_H4_WITH_PHDR, to 
 
 Since the PCAP has general applicability to packet capture, it makes sense to provide a vendor-neutral, generic view of Bluetooth capture here.  That way, the DLTs can be applied to current and future versions ob both ubertooth and gr-bluetooth, and potentially other capture tools as well.
 
+= Aspects Of Bluetooth Capture =
+Sometimes we want to capture and record malformed, truncated, or garbled packets along with ostensibly valid or pristine ones.  We also want to capture packets when some link parameters are unknown.  When operating promiscuously, the capture tool may accept noise bursts as candidate Bluetooth packets.  In extreme cases, the capture tool may not even de-whiten the packets, preferring to do that as a post-processing step.  It is therefore important to include some of the receiver metrics in the capture metadata so post-processing and display tools like Wireshark can easily filter out unwanted packets, or avoid redundantly checking packet integrity when it's already known.
+
+Here we contemplate five areas of receiver metadata to assist in packet classification:
+# signal and noise strength, RSSI
+# flags and metrics on the validity of unprotected fields (BR sync word, LE access address)
+# error-correction on BR/EDR when subject to FEC
+# whether the remainder of the packet is de-whitened
+# packet-level error-checking already performed (CRC, HEC, MIC)
+
 = Proposed DLTs =
 Common to the following pseudoheaders:
 * mandatory fields:
@@ -16,6 +26,8 @@ Common to the following pseudoheaders:
 * optional fields:
 ** <tt>signal power</tt> and <tt>noise power</tt>, probably used by more sophisticated capture tools
 ** <tt>rssi</tt>, a convenient way to provide a hardware-specific signal strength metric
+
+The remaining fields are specific to the BR/EDR and LE capture process, including the packet quality indicators mentioned above.
 
 == <tt>DLT_BLUETOOTH_BREDR_BB</tt> ==
 * only covers BR/EDR baseband packets, Bluetooth spec Vol.2 Part B
@@ -33,12 +45,13 @@ typedef struct _pcap_bluetooth_bredr_ll_header {
         int16_t corrected_payload_bits; /* number of corrected bits in payload,
                                            negative indicates captured packet payload data is unreliable */
         int16_t ns; /* nanosecond offset to PCAP timestamp */
-        uint16_t flags; /* bit0 indicates signal power valid,
-                           bit1 indicates noise power valid,
-                           bit2 indicates rssi valid,
-                           bit3 indicates ns valid;
-                           bit4 indicates the sync word was whitelisted/matched,
-                           bit5-bit7 reserved,
+        uint16_t flags; /* bit0 indicates the packet is de-whitened,
+                           bit1 indicates signal power valid,
+                           bit2 indicates noise power valid,
+                           bit3 indicates rssi valid,
+                           bit4 indicates ns valid;
+                           bit5 indicates the sync word was whitelisted/matched,
+                           bit6-bit7 is reserved,
                            bit8 indicates HEC was checked,
                            bit9 indicates HEC check passed,
                            bit10 indicates payload MIC was checked,
@@ -64,13 +77,14 @@ typedef struct _pcap_bluetooth_le_ll_header {
         uint8_t access_address_offenses; /* number of violations */
         uint8_t reserved8;
         int16_t ns; /* nanosecond offset to PCAP timestamp */
-        uint16_t flags; /* bit0 indicates signal power valid,
-                           bit1 indicates noise power valid,
-                           bit2 indicates rssi valid,
-                           bit3 indicates ns valid,
-                           bit4 indicates the access address was whitelisted/matched,
-                           bit5 indicates access_address_offenses valid,
-                           bit6-bit7 reserved,
+        uint16_t flags; /* bit0 indicates the packet is de-whitened,
+                           bit1 indicates signal power valid,
+                           bit2 indicates noise power valid,
+                           bit3 indicates rssi valid,
+                           bit4 indicates ns valid,
+                           bit5 indicates the access address was whitelisted/matched,
+                           bit6 indicates access_address_offenses valid,
+                           bit7 reserved,
                            bit8 indicates the PDU CRC was checked,
                            bit9 indicates the PDU CRC check passed,
                            bit10 indicates payload MIC was checked,
