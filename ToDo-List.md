@@ -1,6 +1,6 @@
-### PCAP
- * Obtain DLT/linktype from libPCAP devs for BTBB
- * Define format for including meta-data (using PPI)
+### PCAP 
+ * Obtain DLT/linktype from libPCAP devs for BTBB, see [here](https://github.com/greatscottgadgets/ubertooth/wiki/Bluetooth-Captures-in-PCAP)
+ * Define format for including meta-data (using PPI), see [here](https://github.com/greatscottgadgets/ubertooth/wiki/Bluetooth-Captures-in-PCAP)
  * Move Wireshark plugins to Wireshark repo
  * Add pcap support to ubertooth tools (currently only in kismet) by moving it to libbtbb
 
