@@ -12,6 +12,7 @@ Common to the following pseudoheaders:
 * mandatory fields:
 ** a <tt>rf_channel</tt> field, although channels differ between BR/EDR and LE
 ** a <tt>flags</tt> field that indicates which optional fields are present, and other boolean metadata
+** a <tt>ns</tt> field that indicates the nanosecond offset from the timestamp in the PCAP file (PCAP only records microsecond resolution)
 * optional fields:
 ** <tt>signal power</tt> and <tt>noise power</tt>, probably used by more sophisticated capture tools
 ** <tt>rssi</tt>, a convenient way to provide a hardware-specific signal strength metric
