@@ -33,7 +33,7 @@ The remaining fields are specific to the BR/EDR and LE capture process, includin
 
 == <tt>DLT_BLUETOOTH_BREDR_BB</tt> ==
 * only covers BR/EDR baseband packets, Bluetooth spec Vol.2 Part B
-* each packet includes a packed pseudoheader described below, followed by the BR/EDR link-layer packet excluding the preamble
+* each packet includes a packed pseudoheader described below, followed by the BR/EDR baseband packet
 
 <pre>
 typedef struct _pcap_bluetooth_bredr_bb_header {
