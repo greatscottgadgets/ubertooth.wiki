@@ -4,4 +4,4 @@ Welcome to the ubertooth wiki!
 
 [To do list](https://github.com/dominicgs/ubertooth/wiki/ToDo-List)
 
-[PCAP DLT Work Area](https://github.com/dominicgs/ubertooth/wikiBluetooth-Captures-in-PCAP)
+[PCAP DLT Work Area](https://github.com/greatscottgadgets/ubertooth/wiki/Bluetooth-Captures-in-PCAP)
