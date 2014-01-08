@@ -3,7 +3,7 @@ PCAP files store a sequence of packets of a single link type.  Published link ty
 
 Early versions of libbtbb and ubertooth saved PCAP files with the DLT_PPI format, which was expedient but is considered deprecated by the libpcap folks.  Best practice is to allocate a DLT for a particular link-layer and define a pseudo-header for that DLT that precedes each packet in the file.  This article is a place to collect such a proposal.
 
-It is possible, and somewhat consistent with DLT_BLUETOOTH_HCI_H4_WITH_PHDR, to allocate a single DLT_BLUETOOTH_LL to indicate any Bluetooth capture (BR/EDR or LE).  However, so far the preference has been to have separate DLT's for BR/EDR and LE.
+It is possible, and somewhat consistent with DLT_BLUETOOTH_HCI_H4_WITH_PHDR, to allocate a single DLT_BLUETOOTH_LOW_LEVEL to indicate any Bluetooth capture (BR/EDR or LE).  However, so far the preference has been to have separate DLT's for BR/EDR baseband and LE link-layer (as per the terms used in the Bluetooth spec).
 
 Since the PCAP has general applicability to packet capture, it makes sense to provide a vendor-neutral, generic view of Bluetooth capture here.  That way, the DLTs can be applied to current and future versions ob both ubertooth and gr-bluetooth, and potentially other capture tools as well.
 
