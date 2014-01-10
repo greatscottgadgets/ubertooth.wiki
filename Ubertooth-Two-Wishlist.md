@@ -1,9 +1,21 @@
+At some point the supply of CC2400 ICs will dry up and we will need to design and build a replacement for Ubertooth. The design goals are the same as Ubertooth One, but it would be nice to add some additional features if we can.  This page is for a wishlist of features.
+MCU candidates:
+    * STM32F2
+    * LPCxxxx (Which? 18xx? 43xx? 17xx?)
+
+RF candidates:
+    * ASF7242
+    * CC254x
+    * TRC104
+    * AS3940
+
+Wishlist
+--------
 * Improved MCU
     * USB peripheral with 512 byte bulk endpoints
     * AES peripheral - ITAR may be an issue
 
 _Note:_ LPC185x, LPC183x, and LPC182x MCUs have a high speed USB peripheral capable of 512 byte bulk endpoints. Reference: LPC18xx User Manual ([UM10430 (PDF)](http://www.nxp.com/documents/user_manual/UM10430.pdf)) Chapter 22 Section 22.4.5, PDF page 520.
-
 
 Lots of randomly blinking LEDs
 
