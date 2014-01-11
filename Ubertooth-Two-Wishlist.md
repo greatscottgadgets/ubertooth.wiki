@@ -7,6 +7,7 @@ RF candidates:
 * ASF7242
 * CC254x
 * TRC104 - Fixed FSK deviation - unsuitable for BLE
+* Amiccom A7137 - Not easy to source
 
 Wishlist
 --------
