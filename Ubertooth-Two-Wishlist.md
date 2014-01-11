@@ -6,8 +6,7 @@ MCU candidates:
 RF candidates:
 * ASF7242
 * CC254x
-* TRC104
-* AS3940
+* TRC104 - Fixed FSK deviation - unsuitable for BLE
 
 Wishlist
 --------
@@ -20,3 +19,4 @@ _Note:_ LPC185x, LPC183x, and LPC182x MCUs have a high speed USB peripheral capa
 Lots of randomly blinking LEDs
 
 * a more sophisticated transceiver capable of handling EDR payloads
+***
