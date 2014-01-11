@@ -4,8 +4,8 @@ MCU candidates:
 * LPCxxxx (Which? 18xx? 43xx? 17xx?)
 
 RF candidates:
-* ASF7242
-* CC254x
+* ADF7242
+* CC2541
 * TRC104 - Fixed FSK deviation - unsuitable for BLE
 * Amiccom A7137 - Not easy to source
 
