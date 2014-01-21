@@ -5,7 +5,7 @@ Early versions of libbtbb and ubertooth saved PCAP files with the DLT_PPI format
 
 It is possible, and somewhat consistent with DLT_BLUETOOTH_HCI_H4_WITH_PHDR, to allocate a single DLT_BLUETOOTH_LOW_LEVEL to indicate any Bluetooth capture (BR/EDR or LE).  However, so far the preference has been to have separate DLT's for BR/EDR baseband and LE link-layer (as per the terms used in the Bluetooth spec).
 
-Since the PCAP has general applicability to packet capture, it makes sense to provide a vendor-neutral, generic view of Bluetooth capture here.  That way, the DLTs can be applied to current and future versions ob both ubertooth and gr-bluetooth, and potentially other capture tools as well.
+Since the PCAP has general applicability to packet capture, it makes sense to provide a vendor-neutral, generic view of Bluetooth capture here.  That way, the DLTs can be applied to current and future versions of both ubertooth and gr-bluetooth, and potentially other capture tools as well.
 
 = Aspects Of Bluetooth Capture =
 Sometimes we want to capture and record malformed, truncated, or garbled packets along with ostensibly valid or pristine ones.  We also want to capture packets when some link parameters are unknown.  When operating promiscuously, the capture tool may accept noise bursts as candidate Bluetooth packets.  In extreme cases, the capture tool may not even de-whiten the packets, preferring to do that as a post-processing step.  It is therefore important to include some of the receiver metrics in the capture metadata so post-processing and display tools like Wireshark can easily filter out unwanted packets, or avoid redundantly checking packet integrity when it's already known.
