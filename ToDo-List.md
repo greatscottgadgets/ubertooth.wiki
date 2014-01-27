@@ -24,6 +24,8 @@
  * Transmit basic rate packets - inquiry scan to start with
  * Implement full BTLE device in firmware
  * ANT/ANT+ sniffing
+   * http://www.thisisant.com/developer/resources/downloads/#documents_tab
+   * http://www.thisisant.com/developer/resources/tech-faq/
  * Communicate between Ubertooth devices using SPI on the expansion port
  * Communicate with other devices using SPI on the expansion port
  * Write to SD card using SPI on the expansion port
