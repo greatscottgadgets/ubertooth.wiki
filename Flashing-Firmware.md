@@ -24,7 +24,7 @@ In non-DFU mode, you can obtain firmware information with `ubertooth-util -v`. T
 
 <pre>
 $ ubertooth-util -v
-Firmware revision: git-4412704
+Firmware revision: 2014-02-R1
 $ ubertooth-util -V
-ubertooth git-4412704 (dominicgs@mercury) Wed Jan 29 20:38:22 GMT 2014
+ubertooth 2014-02-R1 (dominicgs@mercury) Wed Jan 29 23:10:46 GMT 2014
 </pre>
