@@ -5,13 +5,13 @@ Early versions of libbtbb and ubertooth saved PCAP files with the DLT_PPI format
 
 It is possible, and somewhat consistent with DLT_BLUETOOTH_HCI_H4_WITH_PHDR, to allocate a single DLT_BLUETOOTH_LOW_LEVEL to indicate any Bluetooth capture (BR/EDR or LE).  However, so far the preference has been to have separate DLT's for BR/EDR baseband and LE link-layer (as per the terms used in the Bluetooth spec).
 
-Since the PCAP has general applicability to packet capture, it makes sense to provide a vendor-neutral, generic view of Bluetooth capture here.  That way, the DLTs can be applied to current and future versions of both ubertooth and gr-bluetooth, and potentially other capture tools as well.
+Since PCAP has general applicability to packet capture, it makes sense to provide a vendor-neutral, generic view of Bluetooth capture here.  That way, the DLTs can be applied to current and future versions of both ubertooth and gr-bluetooth, and potentially other capture tools as well.
 
 = Aspects Of Bluetooth Capture =
 Sometimes we want to capture and record malformed, truncated, or garbled packets along with ostensibly valid or pristine ones.  We also want to capture packets when some link parameters are unknown.  When operating promiscuously, the capture tool may accept noise bursts as candidate Bluetooth packets.  In extreme cases, the capture tool may not even de-whiten the packets, preferring to do that as a post-processing step.  It is therefore important to include some of the receiver metrics in the capture metadata so post-processing and display tools like Wireshark can easily filter out unwanted packets, or avoid redundantly checking packet integrity when it's already known.
 
 Here we contemplate five areas of receiver metadata to assist in packet classification:
-# signal and noise strength, RSSI
+# signal and noise strength
 # flags and metrics on the validity of unprotected fields (BR sync word, LE access address)
 # error-correction on BR/EDR when subject to FEC
 # whether the remainder of the packet is de-whitened
@@ -24,24 +24,35 @@ Common to the following pseudoheaders:
 * mandatory fields:
 ** a <tt>rf_channel</tt> field, although channels differ between BR/EDR and LE
 ** a <tt>flags</tt> field that indicates which optional fields are present, and other boolean metadata
-** a <tt>ns</tt> field that indicates the nanosecond offset from the timestamp in the PCAP file (PCAP only records microsecond resolution)
 * optional fields:
 ** <tt>signal power</tt> and <tt>noise power</tt>, probably used by more sophisticated capture tools
-** <tt>rssi</tt>, a convenient way to provide a hardware-specific signal strength metric
+** a <tt>ns</tt> field that indicates the nanosecond offset from the timestamp in the PCAP file (classic PCAP only records microsecond resolution)
 
 The remaining fields are specific to the BR/EDR and LE capture process, including the packet quality indicators mentioned above.
 
 == <tt>DLT_BLUETOOTH_BREDR_BB</tt> ==
 * only covers BR/EDR baseband packets, Bluetooth spec Vol.2 Part B
-* each packet includes a packed pseudoheader described below, followed by the BR/EDR baseband packet
+* each packet includes a packed pseudoheader described below, followed by the ''decoded'' BR/EDR baseband packet consisting of ACCESS CODE, HEADER, and PAYLOAD
+** here ''decoded'' is used in the same sense as Bluetooth spec Vol 2 Part B Section 7.
+** this means that for the packet header and payload, only ''information bits'' are stored in PCAP
+** for example, the packet header, which is subject to FEC 1/3, is stored in 18 bits, not 54 bits
+* further downstream receiver processing may or may not be performed
+** refer to figures 7.1 and 7.2 of Bluetooth spec Vol 2 Part B
+** de-whitening, HEC checking, CRC checking, decryption, and MIC checking, are optional
+** flags in the pseudo-header indicate which of these have been performed
+** none of these optional processing steps affect the length of the stored packet data
+* the ''guard time'' of EDR packets is not represented in the capture
+** if captured at all, the EDR SYNC, ENHANCED DATA RATE PAYLOAD, and TRAILER fields immediately follow the packet HEADER field
 
 <pre>
 typedef struct _pcap_bluetooth_bredr_bb_header {
         uint8_t rf_channel; /* 0-78 as per spec vol 2, Part A, Section 2 */
         int8_t signal_power; /* dBm */
         int8_t noise_power; /* dBm */
-        uint8_t rssi; /* 0-100 */
         uint8_t payload_rate; /* 1=GFSK(BR), 2=pi/4-DQPSK, 3=8DPSK */
+        uint8_t logical_transport; /* along with payload_rate, maps to the column of Table 6.2 in spec
+                                    * 0=unknown/any, 1=SCO, 2=eSCO, 3=ACL, 4=CSB
+                                    */
         int8_t corrected_header_bits; /* number of corrected bits in header, 
                                          negative indicates captured packet header data is unreliable */
         int16_t corrected_payload_bits; /* number of corrected bits in payload,
@@ -50,8 +61,8 @@ typedef struct _pcap_bluetooth_bredr_bb_header {
         uint16_t flags; /* bit0 indicates the packet is de-whitened,
                            bit1 indicates signal power valid,
                            bit2 indicates noise power valid,
-                           bit3 indicates rssi valid,
-                           bit4 indicates ns valid;
+                           bit3 indicates packet is decrypted,
+                           bit4 indicates ns valid,
                            bit5 indicates the sync word was whitelisted/matched,
                            bit6 indicates the payload was captured,
                            bit7 is reserved,
@@ -69,21 +80,24 @@ typedef struct _pcap_bluetooth_bredr_bb_header {
 == <tt>DLT_BLUETOOTH_LE_LL_WITH_PHDR</tt> ==
 * supplements DLT_BLUETOOTH_LE_LL which already exists but is not used
 * only covers LE link layer packets, Bluetooth spec Vol.6 Part B
-* each packet includes a packed pseudoheader described below, followed by the LE link-layer packet excluding the preamble
+* each packet includes a packed pseudoheader described below, followed by the LE link-layer packet consisting of ACCESS ADDRESS, PDU, and CRC, but excluding the PREAMBLE
+* not all receiver processing need be performed at capture time
+** refer to figures 3.1 of Bluetooth spec Vol 6 Part B
+** de-whitening, CRC checking, decryption, and MIC checking, are optional
+** flags in the pseudo-header indicate which of these have been performed
+** none of these optional processing steps affect the length of the stored packet data
 
 <pre>
 typedef struct _pcap_bluetooth_le_ll_header {
         uint8_t rf_channel; /* 0-39 as per spec vol 6, Part A, section 2 */
         int8_t signal_power; /* dBm */
         int8_t noise_power; /* dBm */
-        uint8_t rssi; /* 0-100 */
-        uint8_t access_address_offenses; /* number of violations */
-        uint8_t reserved8;
+        uint8_t access_address_offenses; /* number of violations to rules described in 2.1.2 */
         int16_t ns; /* nanosecond offset to PCAP timestamp */
         uint16_t flags; /* bit0 indicates the packet is de-whitened,
                            bit1 indicates signal power valid,
                            bit2 indicates noise power valid,
-                           bit3 indicates rssi valid,
+                           bit3 indicates packet is decrypted,
                            bit4 indicates ns valid,
                            bit5 indicates the access address was whitelisted/matched,
                            bit6 indicates access_address_offenses valid,
