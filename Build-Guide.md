@@ -1,34 +1,55 @@
+Release 2014-02-R1
+==================
+
 Prerequisites
 -------------
-There are some prerequisites that can be installed from the apt repositories on Debian/Ubuntu systems:
+There are some prerequisites that need to be installed before building libbtbb and the Ubertooth tools.  Many of these are available from your operating system's package repositories, for example:
+
+Debian / Ubuntu
 ```
-sudo apt-get install libusb-1.0-0-dev make gcc pyside-tools python-numpy
+sudo apt-get install cmake libusb-1.0-0-dev make gcc
+```
+Fedora / Red Hat
+```
+su -c "yum install libusb1-devel make gcc pyusb wget tar"
+```
+Mac OS X users can use either MacPorts or Homebrew to install the required packages:
+```
+sudo port install libusb wget py-pyusb-devel cmake
+or
+sudo brew install libusb wget cmake
 ```
 
-PyUSB is not yet available from the apt repositories, so it must be downloaded and built from sourece as follows:
+PyUSB 1.0 is not yet available from the Debian, Ubuntu or Homebrew repositories, if you don't already have it installed you will need to fetch and build it as follows:
 ```
-wget http://sourceforge.net/projects/pyusb/files/PyUSB%201.0/1.0.0-alpha-3/pyusb-1.0.0a3.tar.gz/download -O pyusb-1.0.0a3.tar.gz
-tar xvf pyusb-1.0.0a3.tar.gz
-cd pyusb-1.0.0a3
+wget https://github.com/walac/pyusb/archive/1.0.0b1.tar.gz -O pyusb-1.0.0b1.tar.gz
+tar xvf pyusb-1.0.0b1.tar.gz
+cd pyusb-1.0.0b1
 sudo python setup.py install
 ```
 
 Next the Bluetooth baseband library (libbtbb) needs to be built for the Ubertooth tools to decode Bluetooth packets:
 ```
-wget http://sourceforge.net/projects/libbtbb/files/libbtbb-2012-10-R3.tar.xz/download -O libbtbb-2012-10-R3.tar.xz
-tar xf libbtbb-2012-10-R3.tar.xz
-cd libbtbb-2012-10-R3
+wget https://github.com/greatscottgadgets/libbtbb/archive/2014-02-R1.tar.gz -O libbtbb-2014-02-R1.tar.gz
+tar xf libbtbb-2014-02-R1.tar.gz
+cd libbtbb-2014-02-R1
+mkdir build
+cd build
+cmake ..
 make
 sudo make install
 ```
 
 Ubertooth tools
 ---------------
-There are three sets of tools that use the Ubertooth - spectrum analyzer, Bluetooth sniffing tools and firmware update. All three are built and installed by default using the following method:
+The Ubertooth repository contains host code for sniffing Bluetooth packets, configuring the Ubertooth and updating firmware. All three are built and installed by default using the following method:
 ```
-wget http://sourceforge.net/projects/ubertooth/files/ubertooth-2012-10-R1.tar.xz/download -O ubertooth-2012-10-R1.tar.xz
-tar xf ubertooth-2012-10-R1.tar.xz
-cd ubertooth-2012-10-R1/host
+wget https://github.com/greatscottgadgets/ubertooth/archive/2014-02-R1.tar.gz -O ubertooth-2014-02-R1.tar.gz
+tar xf ubertooth-2014-02-R1.tar.gz
+cd ubertooth-2014-02-R1/host
+mkdir build
+cd build
+cmake ..
 make
 sudo make install
 ```
@@ -36,22 +57,20 @@ sudo make install
 If using the ubertooth-follow tool, the Bluetooth library headers are required and the tools need to be built with the "clock_debug" flag set:
 ```
 sudo apt-get install libbluetooth-dev
-cd ubertooth-2012-10-R1/host
+cd ubertooth-2014-02-R1/host/build
 make clock_debug=true
 sudo make clock_debug=true install
 ```
 
 Kismet
 ------
-The version if kismet provided by Debian/Ubuntu is 2008-05-R1, which is too old to support the Ubertooth plugin. In order to use Ubertooth with Kismet it is nessecary to compile Kismet from source:
+The version if kismet provided by Debian/Ubuntu is 2008-05-R1, which is too old to support the Ubertooth plugin. In order to use Ubertooth with Kismet it is necessary to compile Kismet from source:
 ```
-sudo apt-get install libpcap0.8-dev libcap-dev pkg-config \
-build-essential libnl-dev libncurses-dev libpcre3-dev \
-libpcap-dev libcap-dev
-wget http://www.kismetwireless.net/code/kismet-2011-03-R2.tar.gz
-tar xf kismet-2011-03-R2.tar.gz
-cd kismet-2011-03-R2
-ln -s ../ubertooth-2012-10-R1/host/kismet/plugin-ubertooth kismet-2011-03-R2/
+sudo apt-get install libpcap0.8-dev libcap-dev pkg-config build-essential libnl-dev libncurses-dev libpcre3-dev libpcap-dev libcap-dev
+wget https://kismetwireless.net/code/kismet-2013-03-R1b.tar.xz
+tar xf kismet-2013-03-R1b.tar.xz
+cd kismet-2013-03-R1b
+ln -s ../ubertooth-2014-02-R1/host/kismet/plugin-ubertooth .
 ./configure
 make && make plugins
 sudo make suidinstall
@@ -63,10 +82,11 @@ Wireshark
 ---------
 The Wireshark plugin allows Bluetooth baseband traffic that has been captured using Kismet to be analysed and disected within the Wireshark GUI. It is built separately from the rest of the Ubertooth and libbtbb software:
 ```
-sudo apt-get install wireshark wireshark-dev \
-libwireshark1 libwireshark-dev cmake
-cd libbtbb-2012-10-R3/wireshark/plugins/btbb
-cmake -DCMAKE_INSTALL_LIBDIR=/usr/lib/wireshark/libwireshark1/plugins .
+sudo apt-get install wireshark wireshark-dev libwireshark1 libwireshark-dev cmake
+cd libbtbb-2014-02-R1/wireshark/plugins/btbb
+mkdir build
+cd build
+cmake -DCMAKE_INSTALL_LIBDIR=/usr/lib/wireshark/libwireshark1/plugins ..
 make
 sudo make install
 ```
