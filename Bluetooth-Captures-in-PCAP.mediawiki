@@ -125,10 +125,12 @@ Some of these session-oriented data have time-windows that bound their applicabi
 * BR_ADDR of a known device within the capture (6 bytes)
 ** LAP is always non-zero, UAP and NAP are non-zero if known
 * link-key info: link-key (16 bytes) + 2 BR_ADDR (12 bytes) + 2 timestamps (16 bytes)
+* E0 encryption info: BR_ADDR (6 bytes) + 2 timestamps (16 bytes) + keylen (1 bytes) + key (N bytes)
+* master clock info: BR_ADDR (6 bytes) + CLK (4 bytes) + timestamp (8 bytes)
+** single timestamp indicates the instant of the indicated CLK value applies for the indicated BR_ADDR
+* AES-CCM session info: session key (16 bytes) + nonce (13 bytes) + BR_ADDR (6 bytes) + 2 timestamps (16 bytes)
 
 == LE ==
 * connection info (36 bytes) + 2 timestamps (16 bytes)
 ** 36 bytes formatted the same as the CONNECT_REQ PDU as per Vol 6, Part B, 2.3
-
-== Common ==
-* AES-CCM session info: session key (16 bytes) + nonce (13 bytes) + 2 timestamps (16 bytes)
+* AES-CCM session info: session key (16 bytes) + nonce (13 bytes) + AA (4 bytes) + 2 timestamps (16 bytes)
