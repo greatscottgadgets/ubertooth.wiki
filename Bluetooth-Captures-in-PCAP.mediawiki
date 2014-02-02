@@ -93,6 +93,7 @@ typedef struct _pcap_bluetooth_le_ll_header {
         int8_t signal_power; /* dBm */
         int8_t noise_power; /* dBm */
         uint8_t access_address_offenses; /* number of violations to rules described in 2.1.2 */
+        uint32_t ref_access_address; /* whitelisted access address leading to packet capture */
         int16_t ns; /* nanosecond offset to PCAP timestamp */
         uint16_t flags; /* bit0 indicates the packet is de-whitened,
                            bit1 indicates signal power valid,
