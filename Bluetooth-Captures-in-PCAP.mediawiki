@@ -1,5 +1,5 @@
 = Overview =
-PCAP files store a sequence of packets of a single link type.  Published link types are [http://www.tcpdump.org/linktypes.html here].
+PCAP files store a sequence of packets of a single link type.  Published link types are [http://www.tcpdump.org/linktypes.html here].  The [http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html pcapng] format also uses these same link types and the per-packet formatting as PCAP.
 
 Early versions of libbtbb and ubertooth saved PCAP files with the DLT_PPI format, which was expedient but is considered deprecated by the libpcap folks.  Best practice is to allocate a DLT for a particular link-layer and define a pseudo-header for that DLT that precedes each packet in the file.  This article is a place to collect such a proposal.
 
@@ -32,33 +32,35 @@ The remaining fields are specific to the BR/EDR and LE capture process, includin
 
 == <tt>DLT_BLUETOOTH_BREDR_BB</tt> ==
 * only covers BR/EDR baseband packets, Bluetooth spec Vol.2 Part B
-* each packet includes a packed pseudoheader described below, followed by the ''decoded'' BR/EDR baseband packet consisting of ACCESS CODE, HEADER, and PAYLOAD
+* each packet includes a packed pseudoheader described below, optionally followed by the ''decoded'' BR/EDR baseband PAYLOAD
 ** here ''decoded'' is used in the same sense as Bluetooth spec Vol 2 Part B Section 7.
-** this means that for the packet header and payload, only ''information bits'' are stored in PCAP
-** for example, the packet header, which is subject to FEC 1/3, is stored in 18 bits, not 54 bits
-* further downstream receiver processing may or may not be performed
-** refer to figures 7.1 and 7.2 of Bluetooth spec Vol 2 Part B
-** de-whitening, HEC checking, CRC checking, decryption, and MIC checking, are optional
+* the packet SYNC WORD (sec 6.3) is not stored, rather the LAP is recovered and stored in the pseudoheader
+* the packet HEADER (sec 6.4) is ''decoded'' and stored in the pseudoheader
+* further downstream receiver processing may or may not be performed on the PAYLOAD
+** refer to figure 7.2 of Bluetooth spec Vol 2 Part B
+** de-whitening, CRC checking, decryption, and MIC checking, are optional
 ** flags in the pseudo-header indicate which of these have been performed
-** none of these optional processing steps affect the length of the stored packet data
-* the ''guard time'' of EDR packets is not represented in the capture
-** if captured at all, the EDR SYNC, ENHANCED DATA RATE PAYLOAD, and TRAILER fields immediately follow the packet HEADER field
+** none of these optional processing steps affect the length of the stored packet PAYLOAD
 
 <pre>
 typedef struct _pcap_bluetooth_bredr_bb_header {
         uint8_t rf_channel; /* 0-78 as per spec vol 2, Part A, Section 2 */
         int8_t signal_power; /* dBm */
         int8_t noise_power; /* dBm */
-        uint8_t payload_rate; /* 1=GFSK(BR), 2=pi/4-DQPSK, 3=8DPSK */
-        uint8_t logical_transport; /* along with payload_rate, maps to the column of Table 6.2 in spec
-                                    * 0=unknown/any, 1=SCO, 2=eSCO, 3=ACL, 4=CSB
-                                    */
+        uint8_t access_code_offenses; /* number of deviations from a valid ACCESS CODE, counts bit errors
+                                         in SYNC WORD (including CODE WORD, LAP, and BARKER) and TRAILER */
+        uint8_t payload_transport_rate; /* maps to the column of Table 6.2 in spec,
+                                         * MS nibble: 0=unknown/any, 1=SCO, 2=eSCO, 3=ACL, 4=CSB
+                                         * LS nibble: 1=GFSK(BR), 2=pi/4-DQPSK, 3=8DPSK */
         int8_t corrected_header_bits; /* number of corrected bits in header, 
                                          negative indicates captured packet header data is unreliable */
         int16_t corrected_payload_bits; /* number of corrected bits in payload,
                                            negative indicates captured packet payload data is unreliable */
+        uint32_t lap; /* received lower-address part, in the least-significant 24 bits */
+        uint32_t ref_lap; /* whitelisted lower-address part leading to packet capture */
+        uint32_t pkt_header; /* packet header, in the least-significant 18 bits */
         int16_t ns; /* nanosecond offset to PCAP timestamp */
-        uint16_t flags; /* bit0 indicates the packet is de-whitened,
+        uint16_t flags; /* bit0 indicates the payload is de-whitened,
                            bit1 indicates signal power valid,
                            bit2 indicates noise power valid,
                            bit3 indicates packet is decrypted,
@@ -111,3 +113,22 @@ typedef struct _pcap_bluetooth_le_ll_header {
                          */
 } pcap_bluetooth_le_ll_header;
 </pre>
+
+= Session Meta Information =
+'' Editorial note: these are supplemental notes for planning, not forming part of the DLT definitions above.''
+
+Often there is meta-information that is recovered during the Bluetooth air capture, during post-processing, or provided out-of-band.  Here we enumerate [http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html#sectionopt pcapng options] for use within the [ http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html#sectionshb section header] for Bluetooth captures.
+
+Some of these session-oriented data have time-windows that bound their applicability.  A timestamp pair is used to define such a window.  Timestamps are stored in same precision as indicated in ts_resol field of the [http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html#sectionidb capture interface].  When both timestamps are equal (e.g. both zero), the meta-datum applies for the entire capture session.
+
+== BR/EDR ==
+* BR_ADDR of a known device within the capture (6 bytes)
+** LAP is always non-zero, UAP and NAP are non-zero if known
+* link-key info: link-key (16 bytes) + 2 BR_ADDR (12 bytes) + 2 timestamps (16 bytes)
+
+== LE ==
+* connection info (36 bytes) + 2 timestamps (16 bytes)
+** 36 bytes formatted the same as the CONNECT_REQ PDU as per Vol 6, Part B, 2.3
+
+== Common ==
+* AES-CCM session info: session key (16 bytes) + nonce (13 bytes) + 2 timestamps (16 bytes)
