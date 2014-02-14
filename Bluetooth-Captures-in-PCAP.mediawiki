@@ -1,11 +1,11 @@
 = Overview =
-PCAP files store a sequence of packets of a single link type.  Published link types are [http://www.tcpdump.org/linktypes.html here].  The [http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html pcapng] format also uses these same link types and the per-packet formatting as PCAP.
+Classic PCAP files store a sequence of packets of a single link type.  Published link types are [http://www.tcpdump.org/linktypes.html here].  The [http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html pcapng] format also uses these same link types and the per-packet formatting as PCAP.
 
 Early versions of libbtbb and ubertooth saved PCAP files with the DLT_PPI format, which was expedient but is considered deprecated by the libpcap folks.  Best practice is to allocate a DLT for a particular link-layer and define a pseudo-header for that DLT that precedes each packet in the file.  This article is a place to collect such a proposal.
 
 It is possible, and somewhat consistent with DLT_BLUETOOTH_HCI_H4_WITH_PHDR, to allocate a single DLT_BLUETOOTH_LOW_LEVEL to indicate any Bluetooth capture (BR/EDR or LE).  However, so far the preference has been to have separate DLT's for BR/EDR baseband and LE link-layer (as per the terms used in the Bluetooth spec).
 
-Since PCAP has general applicability to packet capture, it makes sense to provide a vendor-neutral, generic view of Bluetooth capture here.  That way, the DLTs can be applied to current and future versions of both ubertooth and gr-bluetooth, and potentially other capture tools as well.
+Since PCAP has general applicability to packet capture, it makes sense to provide a vendor-neutral, generic view of Bluetooth capture here.  That way, the DLTs can be applied to current and future versions of both ubertooth and gr-bluetooth, and potentially other RF capture tools as well.
 
 = Aspects Of Bluetooth Capture =
 Sometimes we want to capture and record malformed, truncated, or garbled packets along with ostensibly valid or pristine ones.  We also want to capture packets when some link parameters are unknown.  When operating promiscuously, the capture tool may accept noise bursts as candidate Bluetooth packets.  In extreme cases, the capture tool may not even de-whiten the packets, preferring to do that as a post-processing step.  It is therefore important to include some of the receiver metrics in the capture metadata so post-processing and display tools like Wireshark can easily filter out unwanted packets, or avoid redundantly checking packet integrity when it's already known.
