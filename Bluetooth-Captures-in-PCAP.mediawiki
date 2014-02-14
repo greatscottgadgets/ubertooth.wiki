@@ -34,6 +34,7 @@ The remaining fields are specific to the BR/EDR and LE capture process, includin
 * only covers BR/EDR baseband packets, Bluetooth spec Vol.2 Part B
 * each packet includes a packed pseudoheader described below, optionally followed by the ''decoded'' BR/EDR baseband PAYLOAD
 ** here ''decoded'' is used in the same sense as Bluetooth spec Vol 2 Part B Section 7.
+** BR/EDR PAYLOAD formats are described in Bluetooth spec Vol 2 Part B Section 6.1 and 6.6
 * the packet SYNC WORD (sec 6.3) is not stored, rather the LAP is recovered and stored in the pseudoheader
 * the packet HEADER (sec 6.4) is ''decoded'' and stored in the pseudoheader
 * further downstream receiver processing may or may not be performed on the PAYLOAD
@@ -80,9 +81,10 @@ typedef struct _pcap_bluetooth_bredr_bb_header {
 </pre>
 
 == <tt>DLT_BLUETOOTH_LE_LL_WITH_PHDR</tt> ==
-* supplements DLT_BLUETOOTH_LE_LL which already exists but is not used
+* supplements DLT_BLUETOOTH_LE_LL which already exists but is not used for RF captures
 * only covers LE link layer packets, Bluetooth spec Vol.6 Part B
 * each packet includes a packed pseudoheader described below, followed by the LE link-layer packet consisting of ACCESS ADDRESS, PDU, and CRC, but excluding the PREAMBLE
+** reference Bluetooth spec Vol.6 Part B sec 2 for formatting
 * not all receiver processing need be performed at capture time
 ** refer to figures 3.1 of Bluetooth spec Vol 6 Part B
 ** de-whitening, CRC checking, decryption, and MIC checking, are optional
