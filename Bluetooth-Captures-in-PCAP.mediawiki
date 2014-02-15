@@ -26,7 +26,6 @@ Common to the following pseudoheaders:
 ** a <tt>flags</tt> field that indicates which optional fields are present, and other boolean metadata
 * optional fields:
 ** <tt>signal power</tt> and <tt>noise power</tt>, probably used by more sophisticated capture tools
-** a <tt>ns</tt> field that indicates the nanosecond offset from the timestamp in the PCAP file (classic PCAP only records microsecond resolution)
 
 The remaining fields are specific to the BR/EDR and LE capture process, including the packet quality indicators mentioned above.
 
@@ -60,15 +59,13 @@ typedef struct _pcap_bluetooth_bredr_bb_header {
         uint32_t lap; /* received lower-address part, in the least-significant 24 bits */
         uint32_t ref_lap; /* whitelisted lower-address part leading to packet capture */
         uint32_t pkt_header; /* packet header, in the least-significant 18 bits */
-        int16_t ns; /* nanosecond offset to PCAP timestamp */
         uint16_t flags; /* bit0 indicates the payload is de-whitened,
                            bit1 indicates signal power valid,
                            bit2 indicates noise power valid,
                            bit3 indicates packet is decrypted,
-                           bit4 indicates ns valid,
-                           bit5 indicates the sync word was whitelisted/matched,
-                           bit6 indicates the payload was captured,
-                           bit7 is reserved,
+                           bit4 indicates the sync word was whitelisted/matched,
+                           bit5 indicates the payload was captured,
+                           bit6-bit7 reserved,
                            bit8 indicates HEC was checked,
                            bit9 indicates HEC check passed,
                            bit10 indicates payload MIC was checked,
@@ -98,15 +95,13 @@ typedef struct _pcap_bluetooth_le_ll_header {
         int8_t noise_power; /* dBm */
         uint8_t access_address_offenses; /* number of violations to rules described in 2.1.2 */
         uint32_t ref_access_address; /* whitelisted access address leading to packet capture */
-        int16_t ns; /* nanosecond offset to PCAP timestamp */
         uint16_t flags; /* bit0 indicates the packet is de-whitened,
                            bit1 indicates signal power valid,
                            bit2 indicates noise power valid,
                            bit3 indicates packet is decrypted,
-                           bit4 indicates ns valid,
-                           bit5 indicates the access address was whitelisted/matched,
-                           bit6 indicates access_address_offenses valid,
-                           bit7 reserved,
+                           bit4 indicates the access address was whitelisted/matched,
+                           bit5 indicates access_address_offenses valid,
+                           bit6-bit7 reserved,
                            bit8 indicates the PDU CRC was checked,
                            bit9 indicates the PDU CRC check passed,
                            bit10 indicates payload MIC was checked,
