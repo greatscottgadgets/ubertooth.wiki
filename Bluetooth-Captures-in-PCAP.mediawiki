@@ -29,7 +29,8 @@ Common to the following pseudoheaders:
 
 The remaining fields are specific to the BR/EDR and LE capture process, including the packet quality indicators mentioned above.
 
-== <tt>DLT_BLUETOOTH_BREDR_BB</tt> ==
+== LINKTYPE_BLUETOOTH_BREDR_BB ==
+
 * only covers BR/EDR baseband packets, Bluetooth spec Vol.2 Part B
 * each packet includes a packed pseudoheader described below, optionally followed by the ''decoded'' BR/EDR baseband PAYLOAD
 ** here ''decoded'' is used in the same sense as Bluetooth spec Vol 2 Part B Section 7.
@@ -42,41 +43,135 @@ The remaining fields are specific to the BR/EDR and LE capture process, includin
 ** flags in the pseudo-header indicate which of these have been performed
 ** none of these optional processing steps affect the length of the stored packet PAYLOAD
 
-<pre>
+
+
+=== Packet Structure ===
+
+{|
+|-
+|<pre>
++---------------------------+
+|         RF Channel        |
+|         (1 Octet)         |
++---------------------------+
+|        Signal Power       |
+|         (1 Octet)         |
++---------------------------+
+|        Noise Power        |
+|         (1 Octet)         |
++---------------------------+
+|    Access Code Offenses   |
+|         (1 Octet)         |
++---------------------------+
+|   Payload Transport Rate  |
+|         (1 Octet)         |
++---------------------------+
+|   Corrected Header Bits   |
+|         (1 Octet)         |
++---------------------------+
+|  Corrected Payload Bits   |
+|        (2 Octets)         |
++---------------------------+
+|    Lower Address Part     |
+|        (4 Octets)         |
++---------------------------+
+|       Reference LAP       |
+|        (4 Octets)         |
++---------------------------+
+|     BT Packet Header      |
+|        (4 Octets)         |
++---------------------------+
+|          Flags            |
+|        (2 Octets)         |
++---------------------------+
+|    BR or EDR Payload      |
+.                           .
+.                           .
+.                           .
+</pre>
+|}
+
+
+=== Description ===
+
+All multi-octect fields are expressed in the same endianness as represented in the PCAP file header or PCAP-NG Section Header.  Fields with a corresponding '''Flags''' bit are only considered valid when the bit is set.
+
+The '''RF Channel''' field ranges 0 to 78.  It reflects the value described in the Bluetooth specification Volume 2, Part A, Section 2.
+
+The '''Signal Power''' and '''Noise Power''' fields are signed integers expressing values in dBm.
+
+The '''Access Code Offenses''' field is an unsigned integer indicating the number of deviations from the valid access code that led to the packet capture.  Access codes are interpreted as described in Bluetooth specification Volume 2, Part B, Section 6.3.
+
+The '''Payload Transport Rate''' field represents a column of Bluetooth specification Volume 2, Part B, Section 6.5, Table 6.2, and is interpreted as two nibbles as follows.
+
+* <tt>0x.0</tt> indicates the BT payload was BR and captured with GFSK demodulation
+* <tt>0x.1</tt> indicates the BT payload was EDR and captured with PI/2-DQPSK demodulation
+* <tt>0x.2</tt> indicates the BT payload was EDR and captured with 8DPSK demodulation
+* <tt>0x0.</tt> indicates the packet logical transport is any (link parameters unknown)
+* <tt>0x1.</tt> indicates the packet logical transport is SCO
+* <tt>0x2.</tt> indicates the packet logical transport is eSCO
+* <tt>0x3.</tt> indicates the packet logical transport is ACL
+* <tt>0x4.</tt> indicates the packet logical transport is CSB
+
+All other bit positions of the '''Payload Transport Rate''' field are reserved.
+
+
+The '''Corrected Header Bits''' field is an unsigned integer indicating the number of corrected bits in the 18-bit '''BT Packet Header'''.  The valid range is 0 to 18.
+
+The '''Corrected Payload Bits''' field is a signed integer indicating the number of errored and corrected bits in the captured BT payload.  Interpretation of this field corresponds to the '''Payload Transport Rate'''. The value ranges from 0 to 80 when the BT payload was captured at R=1/3 as per Bluetooth specification Volume 2, Part B, Section 7.4.  The value ranges from -360 to +180 when the BT payload was captured at R=2/3 as per Bluetooth specification Volume 2, Part B, Section 7.5.  A negative number indicates the field absolute value is the sum of the number of corrected and uncorrectable bits.
+
+The '''Lower Address Part''' field is the 24-bit value recovered from the captured SYNC WORD as defined in Bluetooth specification Volume 2, Part B, Section 6.3.3.  The most significant byte of this field is reserved.
+
+The '''Reference LAP''' field corresponds to the '''Lower Address Part''' configured into the capture tool that led to the capture of this packet.  The most significant byte of this field is reserved.
+
+The '''BT Packet Header''' field is the 18-bit value recovered from the packet capture, and is defined in Bluetooth specification Volume 2, Part B, Section 6.4.  The most significant 14 bits are reserved.
+
+The '''Flags''' field represents packed bits defined as follows.
+
+* <tt>0x0001</tt> indicates the '''BT or EDR Payload''' is de-whitened
+* <tt>0x0002</tt> indicates the '''Signal Power''' field is valid
+* <tt>0x0004</tt> indicates the '''Noise Power''' field is valid
+* <tt>0x0008</tt> indicates the '''BR or EDR Payload''' is decrypted
+* <tt>0x0010</tt> indicates the '''Reference LAP''' is valid and led to this packet being captured
+* <tt>0x0020</tt> indicates the '''BR or EDR Payload''' is present and follows this field
+* <tt>0x0100</tt> indicates the HEC portion of the '''BT Packet Header''' was checked
+* <tt>0x0200</tt> indicates the HEC portion of the '''BT Packet Header''' passed its check
+* <tt>0x0400</tt> indicates the CRC portion of the '''BR or EDR Payload''' was checked
+* <tt>0x0800</tt> indicates the CRC portion of the '''BR or EDR Payload''' passed its check
+* <tt>0x1000</tt> indicates the MIC portion of the decrypted '''BR or EDR Payload''' was checked
+* <tt>0x2000</tt> indicates the MIC portion of the decrypted '''BR or EDR Payload''' passed its check
+
+All other bit positions of the '''Flags''' field are reserved.
+
+
+The decoded '''BR or EDR Payload''' optionally follows the previous fields, and is formatted as detailed in Bluetooth specification Volume 2, Part B, Section 6.  The packet is decoded per Bluetooth specification Volume 2, Part B, Section 7.  All multi-octet values in the '''BR or EDR Payload''' are always exressed in little-endian format, as is the normal Bluetooth practice.
+
+
+
+=== C Structure ===
+
+{|
+|-
+|<pre>
 typedef struct _pcap_bluetooth_bredr_bb_header {
-        uint8_t rf_channel; /* 0-78 as per spec vol 2, Part A, Section 2 */
-        int8_t signal_power; /* dBm */
-        int8_t noise_power; /* dBm */
-        uint8_t access_code_offenses; /* number of deviations from a valid ACCESS CODE, counts bit errors
-                                         in SYNC WORD (including CODE WORD, LAP, and BARKER) and TRAILER */
-        uint8_t payload_transport_rate; /* maps to the column of Table 6.2 in spec,
-                                         * MS nibble: 0=unknown/any, 1=SCO, 2=eSCO, 3=ACL, 4=CSB
-                                         * LS nibble: 0=GFSK(BR), 1=pi/4-DQPSK, 2=8DPSK */
-        uint8_t corrected_header_bits; /* number of corrected bits in header */
-        int16_t corrected_payload_bits; /* number of corrected bits in payload,
-                                           negative indicates captured packet payload data is unreliable */
-        uint32_t lap; /* received lower-address part, in the least-significant 24 bits */
-        uint32_t ref_lap; /* whitelisted lower-address part leading to packet capture */
-        uint32_t bt_header; /* BT packet header, in the least-significant 18 bits */
-        uint16_t flags; /* bit0 indicates the payload is de-whitened,
-                           bit1 indicates signal power valid,
-                           bit2 indicates noise power valid,
-                           bit3 indicates packet is decrypted,
-                           bit4 indicates the sync word was whitelisted/matched,
-                           bit5 indicates the payload was captured,
-                           bit6-bit7 reserved,
-                           bit8 indicates HEC was checked,
-                           bit9 indicates HEC check passed,
-                           bit10 indicates payload CRC was checked,
-                           bit11 indicates payload CRC check passed,
-                           bit12 indicates payload MIC was checked,
-                           bit13 indicates payload MIC check passed,
-                           bit14-bit15 reserved
-                        */
+        uint8_t rf_channel;
+        int8_t signal_power;
+        int8_t noise_power;
+        uint8_t access_code_offenses;
+        uint8_t payload_transport_rate;
+        uint8_t corrected_header_bits; 
+        int16_t corrected_payload_bits;
+        uint32_t lap;
+        uint32_t ref_lap;
+        uint32_t bt_header;
+        uint16_t flags;
+        uint8_t  br_edr_payload[0];
 } pcap_bluetooth_bredr_bb_header;
 </pre>
+|}
 
-== <tt>DLT_BLUETOOTH_LE_LL_WITH_PHDR</tt> ==
+== LINKTYPE_BLUETOOTH_BREDR_BB ==
+
 * supplements DLT_BLUETOOTH_LE_LL which already exists but is not used for RF captures
 * only covers LE link layer packets, Bluetooth spec Vol.6 Part B
 * each packet includes a packed pseudoheader described below, followed by the LE link-layer packet consisting of ACCESS ADDRESS, PDU, and CRC, but excluding the PREAMBLE
@@ -87,28 +182,88 @@ typedef struct _pcap_bluetooth_bredr_bb_header {
 ** flags in the pseudo-header indicate which of these have been performed
 ** none of these optional processing steps affect the length of the stored packet data
 
-<pre>
+
+
+=== Packet Structure ===
+
+{|
+|-
+|<pre>
++---------------------------+
+|         RF Channel        |
+|         (1 Octet)         |
++---------------------------+
+|        Signal Power       |
+|         (1 Octet)         |
++---------------------------+
+|        Noise Power        |
+|         (1 Octet)         |
++---------------------------+
+|  Access Address Offenses  |
+|         (1 Octet)         |
++---------------------------+
+| Reference Access Address  |
+|        (4 Octets)         |
++---------------------------+
+|          Flags            |
+|        (2 Octets)         |
++---------------------------+
+|  LE Packet (no preamble)  |
+.                           .
+.                           .
+.                           .
+</pre>
+|}
+
+
+=== Description ===
+
+All multi-octect fields are expressed in the same endianness as represented in the PCAP file header or PCAP-NG Section Header.  Fields with a corresponding '''Flags''' bit are only considered valid when the bit is set.
+
+The '''RF Channel''' field ranges 0 to 39.  It reflects the value described in the Bluetooth specification Volume 6, Part A, Section 2.
+
+The '''Signal Power''' and '''Noise Power''' fields are signed integers expressing values in dBm.
+
+The '''Access Address Offenses''' field is an unsigned integer indicating the number of deviations from the valid access address that led to the packet capture.  Access addresses are interpreted as described in Bluetooth specification Volume 6, Part B, Section 2.1.2.
+
+The '''Reference Access Address''' field corresponds to the Access Address configured into the capture tool that led to the capture of this packet.
+
+The '''Flags''' field represents packed bits defined as follows.
+
+* <tt>0x0001</tt> indicates the '''LE Packet''' is de-whitened
+* <tt>0x0002</tt> indicates the '''Signal Power''' field is valid
+* <tt>0x0004</tt> indicates the '''Noise Power''' field is valid
+* <tt>0x0008</tt> indicates the '''LE Packet''' is decrypted
+* <tt>0x0010</tt> indicates the '''Reference Access Address''' is valid and led to this packet being captured
+* <tt>0x0020</tt> indicates the '''Access Address Offenses''' field contains valid data
+* <tt>0x0400</tt> indicates the CRC portion of the '''LE Packet''' was checked
+* <tt>0x0800</tt> indicates the CRC portion of the '''LE Packet''' passed its check
+* <tt>0x1000</tt> indicates the MIC portion of the decrypted '''LE Packet''' was checked
+* <tt>0x2000</tt> indicates the MIC portion of the decrypted '''LE Packet''' passed its check
+
+All other bit positions of the '''Flags''' field are reserved.
+
+
+The '''LE Packet''' follows the previous fields, and is formatted as detailed in Bluetooth specification Volume 6, Part B, Section 2, but does not include the preamble.  All multi-octet values in the '''LE Packet''' are always exressed in little-endian format, as is the normal Bluetooth practice.
+
+
+
+=== C Structure ===
+
+{|
+|-
+|<pre>
 typedef struct _pcap_bluetooth_le_ll_header {
-        uint8_t rf_channel; /* 0-39 as per spec vol 6, Part A, section 2 */
-        int8_t signal_power; /* dBm */
-        int8_t noise_power; /* dBm */
-        uint8_t access_address_offenses; /* number of violations to rules described in 2.1.2 */
-        uint32_t ref_access_address; /* whitelisted access address leading to packet capture */
-        uint16_t flags; /* bit0 indicates the packet is de-whitened,
-                           bit1 indicates signal power valid,
-                           bit2 indicates noise power valid,
-                           bit3 indicates packet is decrypted,
-                           bit4 indicates the access address was whitelisted/matched,
-                           bit5 indicates access_address_offenses valid,
-                           bit6-bit9 reserved,
-                           bit10 indicates the PDU CRC was checked,
-                           bit11 indicates the PDU CRC check passed,
-                           bit12 indicates payload MIC was checked,
-                           bit13 indicates payload MIC check passed,
-                           bit15-bit15 reserved
-                         */
+        uint8_t rf_channel;
+        int8_t signal_power;
+        int8_t noise_power;
+        uint8_t access_address_offenses;
+        uint32_t ref_access_address;
+        uint16_t flags;
+        uint8_t le_packet[0];
 } pcap_bluetooth_le_ll_header;
 </pre>
+|}
 
 = Session Meta Information =
 '' Editorial note: these are supplemental notes for planning, not forming part of the DLT definitions above.''
