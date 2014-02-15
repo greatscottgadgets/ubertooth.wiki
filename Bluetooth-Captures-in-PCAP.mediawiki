@@ -51,14 +51,13 @@ typedef struct _pcap_bluetooth_bredr_bb_header {
                                          in SYNC WORD (including CODE WORD, LAP, and BARKER) and TRAILER */
         uint8_t payload_transport_rate; /* maps to the column of Table 6.2 in spec,
                                          * MS nibble: 0=unknown/any, 1=SCO, 2=eSCO, 3=ACL, 4=CSB
-                                         * LS nibble: 1=GFSK(BR), 2=pi/4-DQPSK, 3=8DPSK */
-        int8_t corrected_header_bits; /* number of corrected bits in header, 
-                                         negative indicates captured packet header data is unreliable */
+                                         * LS nibble: 0=GFSK(BR), 1=pi/4-DQPSK, 2=8DPSK */
+        uint8_t corrected_header_bits; /* number of corrected bits in header */
         int16_t corrected_payload_bits; /* number of corrected bits in payload,
                                            negative indicates captured packet payload data is unreliable */
         uint32_t lap; /* received lower-address part, in the least-significant 24 bits */
         uint32_t ref_lap; /* whitelisted lower-address part leading to packet capture */
-        uint32_t pkt_header; /* packet header, in the least-significant 18 bits */
+        uint32_t bt_header; /* BT packet header, in the least-significant 18 bits */
         uint16_t flags; /* bit0 indicates the payload is de-whitened,
                            bit1 indicates signal power valid,
                            bit2 indicates noise power valid,
@@ -68,10 +67,10 @@ typedef struct _pcap_bluetooth_bredr_bb_header {
                            bit6-bit7 reserved,
                            bit8 indicates HEC was checked,
                            bit9 indicates HEC check passed,
-                           bit10 indicates payload MIC was checked,
-                           bit11 indicates payload MIC check passed,
-                           bit12 indicates payload CRC was checked,
-                           bit13 indicates payload CRC check passed,
+                           bit10 indicates payload CRC was checked,
+                           bit11 indicates payload CRC check passed,
+                           bit12 indicates payload MIC was checked,
+                           bit13 indicates payload MIC check passed,
                            bit14-bit15 reserved
                         */
 } pcap_bluetooth_bredr_bb_header;
@@ -101,12 +100,12 @@ typedef struct _pcap_bluetooth_le_ll_header {
                            bit3 indicates packet is decrypted,
                            bit4 indicates the access address was whitelisted/matched,
                            bit5 indicates access_address_offenses valid,
-                           bit6-bit7 reserved,
-                           bit8 indicates the PDU CRC was checked,
-                           bit9 indicates the PDU CRC check passed,
-                           bit10 indicates payload MIC was checked,
-                           bit11 indicates payload MIC check passed,
-                           bit12-bit15 reserved
+                           bit6-bit9 reserved,
+                           bit10 indicates the PDU CRC was checked,
+                           bit11 indicates the PDU CRC check passed,
+                           bit12 indicates payload MIC was checked,
+                           bit13 indicates payload MIC check passed,
+                           bit15-bit15 reserved
                          */
 } pcap_bluetooth_le_ll_header;
 </pre>
