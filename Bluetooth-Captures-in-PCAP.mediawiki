@@ -44,7 +44,6 @@ The remaining fields are specific to the BR/EDR and LE capture process, includin
 ** none of these optional processing steps affect the length of the stored packet PAYLOAD
 
 
-
 === Packet Structure ===
 
 {|
@@ -90,7 +89,6 @@ The remaining fields are specific to the BR/EDR and LE capture process, includin
 .                           .
 </pre>
 |}
-
 
 === Description ===
 
@@ -148,29 +146,7 @@ The decoded '''BR or EDR Payload''' optionally follows the previous fields, and 
 
 
 
-=== C Structure ===
-
-{|
-|-
-|<pre>
-typedef struct _pcap_bluetooth_bredr_bb_header {
-        uint8_t rf_channel;
-        int8_t signal_power;
-        int8_t noise_power;
-        uint8_t access_code_offenses;
-        uint8_t payload_transport_rate;
-        uint8_t corrected_header_bits; 
-        int16_t corrected_payload_bits;
-        uint32_t lap;
-        uint32_t ref_lap;
-        uint32_t bt_header;
-        uint16_t flags;
-        uint8_t  br_edr_payload[0];
-} pcap_bluetooth_bredr_bb_header;
-</pre>
-|}
-
-== LINKTYPE_BLUETOOTH_BREDR_BB ==
+== LINKTYPE_BLUETOOTH_LE_LL_WITH_PHDR ==
 
 * supplements DLT_BLUETOOTH_LE_LL which already exists but is not used for RF captures
 * only covers LE link layer packets, Bluetooth spec Vol.6 Part B
@@ -181,7 +157,6 @@ typedef struct _pcap_bluetooth_bredr_bb_header {
 ** de-whitening, CRC checking, decryption, and MIC checking, are optional
 ** flags in the pseudo-header indicate which of these have been performed
 ** none of these optional processing steps affect the length of the stored packet data
-
 
 
 === Packet Structure ===
@@ -215,7 +190,6 @@ typedef struct _pcap_bluetooth_bredr_bb_header {
 </pre>
 |}
 
-
 === Description ===
 
 All multi-octect fields are expressed in the same endianness as represented in the PCAP file header or PCAP-NG Section Header.  Fields with a corresponding '''Flags''' bit are only considered valid when the bit is set.
@@ -246,24 +220,6 @@ All other bit positions of the '''Flags''' field are reserved.
 
 The '''LE Packet''' follows the previous fields, and is formatted as detailed in Bluetooth specification Volume 6, Part B, Section 2, but does not include the preamble.  All multi-octet values in the '''LE Packet''' are always expressed in little-endian format, as is the normal Bluetooth practice.
 
-
-
-=== C Structure ===
-
-{|
-|-
-|<pre>
-typedef struct _pcap_bluetooth_le_ll_header {
-        uint8_t rf_channel;
-        int8_t signal_power;
-        int8_t noise_power;
-        uint8_t access_address_offenses;
-        uint32_t ref_access_address;
-        uint16_t flags;
-        uint8_t le_packet[0];
-} pcap_bluetooth_le_ll_header;
-</pre>
-|}
 
 = Session Meta Information =
 '' Editorial note: these are supplemental notes for planning, not forming part of the DLT definitions above.''
