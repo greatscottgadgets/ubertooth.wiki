@@ -144,7 +144,7 @@ The '''Flags''' field represents packed bits defined as follows.
 All other bit positions of the '''Flags''' field are reserved.
 
 
-The decoded '''BR or EDR Payload''' optionally follows the previous fields, and is formatted as detailed in Bluetooth specification Volume 2, Part B, Section 6.  The packet is decoded per Bluetooth specification Volume 2, Part B, Section 7.  All multi-octet values in the '''BR or EDR Payload''' are always exressed in little-endian format, as is the normal Bluetooth practice.
+The decoded '''BR or EDR Payload''' optionally follows the previous fields, and is formatted as detailed in Bluetooth specification Volume 2, Part B, Section 6.  The packet is decoded per Bluetooth specification Volume 2, Part B, Section 7.  All multi-octet values in the '''BR or EDR Payload''' are always expressed in little-endian format, as is the normal Bluetooth practice.
 
 
 
@@ -244,7 +244,7 @@ The '''Flags''' field represents packed bits defined as follows.
 All other bit positions of the '''Flags''' field are reserved.
 
 
-The '''LE Packet''' follows the previous fields, and is formatted as detailed in Bluetooth specification Volume 6, Part B, Section 2, but does not include the preamble.  All multi-octet values in the '''LE Packet''' are always exressed in little-endian format, as is the normal Bluetooth practice.
+The '''LE Packet''' follows the previous fields, and is formatted as detailed in Bluetooth specification Volume 6, Part B, Section 2, but does not include the preamble.  All multi-octet values in the '''LE Packet''' are always expressed in little-endian format, as is the normal Bluetooth practice.
 
 
 
