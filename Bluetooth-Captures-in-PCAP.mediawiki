@@ -126,7 +126,7 @@ The '''BT Packet Header''' field is the 18-bit value recovered from the packet c
 
 The '''Flags''' field represents packed bits defined as follows.
 
-* <tt>0x0001</tt> indicates the '''BT or EDR Payload''' is de-whitened
+* <tt>0x0001</tt> indicates the '''BR or EDR Payload''' is de-whitened
 * <tt>0x0002</tt> indicates the '''Signal Power''' field is valid
 * <tt>0x0004</tt> indicates the '''Noise Power''' field is valid
 * <tt>0x0008</tt> indicates the '''BR or EDR Payload''' is decrypted
