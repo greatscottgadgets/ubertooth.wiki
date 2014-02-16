@@ -145,6 +145,28 @@ All other bit positions of the '''Flags''' field are reserved.
 The decoded '''BR or EDR Payload''' optionally follows the previous fields, and is formatted as detailed in Bluetooth specification Volume 2, Part B, Section 6.  The packet is decoded per Bluetooth specification Volume 2, Part B, Section 7.  All multi-octet values in the '''BR or EDR Payload''' are always expressed in little-endian format, as is the normal Bluetooth practice.
 
 
+=== C Structure ===
+
+{|
+|-
+|<pre>
+typedef struct _pcap_bluetooth_bredr_bb_header {
+        uint8_t rf_channel;
+        int8_t signal_power;
+        int8_t noise_power;
+        uint8_t access_code_offenses;
+        uint8_t payload_transport_rate;
+        uint8_t corrected_header_bits; 
+        int16_t corrected_payload_bits;
+        uint32_t lap;
+        uint32_t ref_lap;
+        uint32_t bt_header;
+        uint16_t flags;
+        uint8_t  br_edr_payload[0];
+} pcap_bluetooth_bredr_bb_header;
+</pre>
+|}
+
 
 == LINKTYPE_BLUETOOTH_LE_LL_WITH_PHDR ==
 
@@ -219,6 +241,24 @@ All other bit positions of the '''Flags''' field are reserved.
 
 
 The '''LE Packet''' follows the previous fields, and is formatted as detailed in Bluetooth specification Volume 6, Part B, Section 2, but does not include the preamble.  All multi-octet values in the '''LE Packet''' are always expressed in little-endian format, as is the normal Bluetooth practice.
+
+
+=== C Structure ===
+
+{|
+|-
+|<pre>
+typedef struct _pcap_bluetooth_le_ll_header {
+        uint8_t rf_channel;
+        int8_t signal_power;
+        int8_t noise_power;
+        uint8_t access_address_offenses;
+        uint32_t ref_access_address;
+        uint16_t flags;
+        uint8_t le_packet[0];
+} pcap_bluetooth_le_ll_header;
+</pre>
+|}
 
 
 = Session Meta Information =
