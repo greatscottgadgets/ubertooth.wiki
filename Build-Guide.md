@@ -1,4 +1,4 @@
-Release 2014-02-R1
+Release 2014-02-R2
 ==================
 
 Prerequisites
@@ -30,9 +30,9 @@ sudo python setup.py install
 
 Next the Bluetooth baseband library (libbtbb) needs to be built for the Ubertooth tools to decode Bluetooth packets:
 ```
-wget https://github.com/greatscottgadgets/libbtbb/archive/2014-02-R1.tar.gz -O libbtbb-2014-02-R1.tar.gz
-tar xf libbtbb-2014-02-R1.tar.gz
-cd libbtbb-2014-02-R1
+wget https://github.com/greatscottgadgets/libbtbb/archive/2014-02-R1.tar.gz -O libbtbb-2014-02-R2.tar.gz
+tar xf libbtbb-2014-02-R2.tar.gz
+cd libbtbb-2014-02-R2
 mkdir build
 cd build
 cmake ..
@@ -44,9 +44,9 @@ Ubertooth tools
 ---------------
 The Ubertooth repository contains host code for sniffing Bluetooth packets, configuring the Ubertooth and updating firmware. All three are built and installed by default using the following method:
 ```
-wget https://github.com/greatscottgadgets/ubertooth/archive/2014-02-R1.tar.gz -O ubertooth-2014-02-R1.tar.gz
-tar xf ubertooth-2014-02-R1.tar.gz
-cd ubertooth-2014-02-R1/host
+wget https://github.com/greatscottgadgets/ubertooth/archive/2014-02-R2.tar.gz -O ubertooth-2014-02-R2.tar.gz
+tar xf ubertooth-2014-02-R2.tar.gz
+cd ubertooth-2014-02-R2/host
 mkdir build
 cd build
 cmake ..
@@ -57,7 +57,7 @@ sudo make install
 If using the ubertooth-follow tool, the Bluetooth library headers are required and the tools need to be built with the "clock_debug" flag set:
 ```
 sudo apt-get install libbluetooth-dev
-cd ubertooth-2014-02-R1/host/build
+cd ubertooth-2014-02-R2/host/build
 make clock_debug=true
 sudo make clock_debug=true install
 ```
@@ -70,7 +70,7 @@ sudo apt-get install libpcap0.8-dev libcap-dev pkg-config build-essential libnl-
 wget https://kismetwireless.net/code/kismet-2013-03-R1b.tar.xz
 tar xf kismet-2013-03-R1b.tar.xz
 cd kismet-2013-03-R1b
-ln -s ../ubertooth-2014-02-R1/host/kismet/plugin-ubertooth .
+ln -s ../ubertooth-2014-02-R2/host/kismet/plugin-ubertooth .
 ./configure
 make && make plugins
 sudo make suidinstall
@@ -83,7 +83,7 @@ Wireshark
 The Wireshark plugin allows Bluetooth baseband traffic that has been captured using Kismet to be analysed and disected within the Wireshark GUI. It is built separately from the rest of the Ubertooth and libbtbb software:
 ```
 sudo apt-get install wireshark wireshark-dev libwireshark1 libwireshark-dev cmake
-cd libbtbb-2014-02-R1/wireshark/plugins/btbb
+cd libbtbb-2014-02-R2/wireshark/plugins/btbb
 mkdir build
 cd build
 cmake -DCMAKE_INSTALL_LIBDIR=/usr/lib/wireshark/libwireshark1/plugins ..
