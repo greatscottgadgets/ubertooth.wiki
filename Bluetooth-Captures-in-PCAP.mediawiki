@@ -92,7 +92,7 @@ The remaining fields are specific to the BR/EDR and LE capture process, includin
 
 === Description ===
 
-All multi-octect fields are expressed in the same endianness as represented in the PCAP file header or PCAP-NG Section Header.  Fields with a corresponding '''Flags''' bit are only considered valid when the bit is set.
+All multi-octet fields are expressed in little-endian format.  Fields with a corresponding '''Flags''' bit are only considered valid when the bit is set.
 
 The '''RF Channel''' field ranges 0 to 78.  It reflects the value described in the Bluetooth specification Volume 2, Part A, Section 2.
 
@@ -132,6 +132,7 @@ The '''Flags''' field represents packed bits defined as follows.
 * <tt>0x0008</tt> indicates the '''BR or EDR Payload''' is decrypted
 * <tt>0x0010</tt> indicates the '''Reference LAP''' is valid and led to this packet being captured
 * <tt>0x0020</tt> indicates the '''BR or EDR Payload''' is present and follows this field
+* <tt>0x0040</tt> indicates the '''RF Channel''' field is subject to aliasing
 * <tt>0x0100</tt> indicates the HEC portion of the '''BT Packet Header''' was checked
 * <tt>0x0200</tt> indicates the HEC portion of the '''BT Packet Header''' passed its check
 * <tt>0x0400</tt> indicates the CRC portion of the '''BR or EDR Payload''' was checked
@@ -214,7 +215,7 @@ typedef struct _pcap_bluetooth_bredr_bb_header {
 
 === Description ===
 
-All multi-octect fields are expressed in the same endianness as represented in the PCAP file header or PCAP-NG Section Header.  Fields with a corresponding '''Flags''' bit are only considered valid when the bit is set.
+All multi-octet fields are expressed in little-endian format.  Fields with a corresponding '''Flags''' bit are only considered valid when the bit is set.
 
 The '''RF Channel''' field ranges 0 to 39.  It reflects the value described in the Bluetooth specification Volume 6, Part A, Section 2.
 
@@ -232,6 +233,7 @@ The '''Flags''' field represents packed bits defined as follows.
 * <tt>0x0008</tt> indicates the '''LE Packet''' is decrypted
 * <tt>0x0010</tt> indicates the '''Reference Access Address''' is valid and led to this packet being captured
 * <tt>0x0020</tt> indicates the '''Access Address Offenses''' field contains valid data
+* <tt>0x0040</tt> indicates the '''RF Channel''' field is subject to aliasing
 * <tt>0x0400</tt> indicates the CRC portion of the '''LE Packet''' was checked
 * <tt>0x0800</tt> indicates the CRC portion of the '''LE Packet''' passed its check
 * <tt>0x1000</tt> indicates the MIC portion of the decrypted '''LE Packet''' was checked
@@ -259,7 +261,6 @@ typedef struct _pcap_bluetooth_le_ll_header {
 } pcap_bluetooth_le_ll_header;
 </pre>
 |}
-
 
 = Session Meta Information =
 '' Editorial note: these are supplemental notes for planning, not forming part of the DLT definitions above.''
