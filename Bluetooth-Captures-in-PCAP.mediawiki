@@ -1,25 +1,25 @@
 = Overview =
 Classic PCAP files store a sequence of packets of a single link type.  Published link types are [http://www.tcpdump.org/linktypes.html here].  The [http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html pcapng] format also uses these same link types and the per-packet formatting as PCAP.
 
-Early versions of libbtbb and ubertooth saved PCAP files with the DLT_PPI format, which was expedient but is considered deprecated by the libpcap folks.  Best practice is to allocate a DLT for a particular link-layer and define a pseudo-header for that DLT that precedes each packet in the file.  This article is a place to collect such a proposal.
+Early versions of libbtbb and ubertooth saved PCAP files with the DLT_PPI format, which was expedient but is considered deprecated by the libpcap folks.  Best practice is to allocate a DLT for a particular link-layer and define a pseudo-header for that DLT that precedes each packet in the file.  Early versions of this article formed a place to collect such a proposal.  Now that the DLTs are allocated, and this article serves to collect implementation alternatives and details. 
 
-It is possible, and somewhat consistent with DLT_BLUETOOTH_HCI_H4_WITH_PHDR, to allocate a single DLT_BLUETOOTH_LOW_LEVEL to indicate any Bluetooth capture (BR/EDR or LE).  However, so far the preference has been to have separate DLT's for BR/EDR baseband and LE link-layer (as per the terms used in the Bluetooth spec).
+It was possible, and somewhat consistent with DLT_BLUETOOTH_HCI_H4_WITH_PHDR, to allocate a single DLT_BLUETOOTH_LOW_LEVEL to indicate any Bluetooth capture (BR/EDR or LE).  However, the preference was to have separate DLT's for BR/EDR baseband and LE link-layer (as per the terms used in the Bluetooth spec).
 
-Since PCAP has general applicability to packet capture, it makes sense to provide a vendor-neutral, generic view of Bluetooth capture here.  That way, the DLTs can be applied to current and future versions of both ubertooth and gr-bluetooth, and potentially other RF capture tools as well.
+Since PCAP has general applicability to packet capture, it made sense to provide a vendor-neutral, generic view of Bluetooth capture.  The allocated DLTs can be applied to current and future versions of both ubertooth and gr-bluetooth, and potentially other RF capture tools as well.
 
 = Aspects Of Bluetooth Capture =
-Sometimes we want to capture and record malformed, truncated, or garbled packets along with ostensibly valid or pristine ones.  We also want to capture packets when some link parameters are unknown.  When operating promiscuously, the capture tool may accept noise bursts as candidate Bluetooth packets.  In extreme cases, the capture tool may not even de-whiten the packets, preferring to do that as a post-processing step.  It is therefore important to include some of the receiver metrics in the capture metadata so post-processing and display tools like Wireshark can easily filter out unwanted packets, or avoid redundantly checking packet integrity when it's already known.
+Sometimes we want to capture and record malformed, truncated, or garbled packets along with ostensibly valid or pristine ones.  We also want to capture packets when some link parameters are unknown.  When operating promiscuously, the capture tool may accept noise bursts as candidate Bluetooth packets.  In extreme cases, the capture tool may not even de-whiten the packets, preferring to do that as a post-processing step.  It was therefore important to include some of the receiver metrics in the capture metadata so post-processing and display tools like Wireshark can easily filter out unwanted packets, or avoid redundantly checking packet integrity when it's already known.
 
-Here we contemplate five areas of receiver metadata to assist in packet classification:
+Five areas of receiver metadata were contemplated to assist in packet classification:
 # signal and noise strength
 # flags and metrics on the validity of unprotected fields (BR sync word, LE access address)
 # error-correction on BR/EDR when subject to FEC
-# whether the remainder of the packet is de-whitened
-# packet-level error-checking already performed (CRC, HEC, MIC)
+# whether all or portions of the packet is de-whitened
+# packet-level error-checking already performed at capture (CRC, HEC, MIC)
 
-Since the current ubertooth can recover BR and LE packets, but not EDR payloads, there is also a need to indicate whether the EDR data is present in the packet capture.
+Since the current ubertooth can recover BR and LE packets, but not EDR payloads, there was also a need to indicate whether the EDR data is present in the packet capture.
 
-= Proposed DLTs =
+= Allocated DLTs =
 Common to the following pseudoheaders:
 * mandatory fields:
 ** a <tt>rf_channel</tt> field, although channels differ between BR/EDR and LE
@@ -263,9 +263,8 @@ typedef struct _pcap_bluetooth_le_ll_header {
 |}
 
 = Session Meta Information =
-'' Editorial note: these are supplemental notes for planning, not forming part of the DLT definitions above.''
 
-Often there is meta-information that is recovered during the Bluetooth air capture, during post-processing, or provided out-of-band.  Here we enumerate [http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html#sectionopt pcapng options] for use within the [ http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html#sectionshb section header] for Bluetooth captures.
+Often there is meta-information that is recovered during the Bluetooth air capture, during post-processing, or provided out-of-band.  Here we enumerate [http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html#sectionopt pcapng options] for use within the [ http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html#sectionidb interface description block] for Bluetooth captures.
 
 Some of these session-oriented data have time-windows that bound their applicability.  A timestamp pair is used to define such a window.  Timestamps are stored in same precision as indicated in ts_resol field of the [http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html#sectionidb capture interface].  When both timestamps are equal (e.g. both zero), the meta-datum applies for the entire capture session.
 
@@ -277,8 +276,10 @@ Some of these session-oriented data have time-windows that bound their applicabi
 * master clock info: BR_ADDR (6 bytes) + CLK (4 bytes) + timestamp (8 bytes)
 ** single timestamp indicates the instant of the indicated CLK value applies for the indicated BR_ADDR
 * AES-CCM session info: session key (16 bytes) + nonce (13 bytes) + BR_ADDR (6 bytes) + 2 timestamps (16 bytes)
+* RF band aliasing topology, used e.g. with gr-bluetooth
 
 == LE ==
 * connection info (36 bytes) + 2 timestamps (16 bytes)
 ** 36 bytes formatted the same as the CONNECT_REQ PDU as per Vol 6, Part B, 2.3
 * AES-CCM session info: session key (16 bytes) + nonce (13 bytes) + AA (4 bytes) + 2 timestamps (16 bytes)
+* RF band aliasing topology, used e.g. with gr-bluetooth
