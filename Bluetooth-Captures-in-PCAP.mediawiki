@@ -142,7 +142,7 @@ The '''Corrected Payload Bits''' field is a signed integer indicating the number
 
 The '''Lower Address Part''' field is the 24-bit value recovered from the captured SYNC WORD as defined in Bluetooth specification Volume 2, Part B, Section 6.3.3.  The most significant byte of this field is reserved and must be zero.
 
-The '''Reference LAP''' field corresponds to the '''Lower Address Part''' configured into the capture tool that led to the capture of this packet.  The most significant byte of this field is reserved and mist be zero.
+The '''Reference LAP''' field corresponds to the '''Lower Address Part''' configured into the capture tool that led to the capture of this packet.  The most significant byte of this field is reserved and must be zero.
 
 The '''BT Packet Header''' field is the 18-bit value recovered from the packet capture, and is defined in Bluetooth specification Volume 2, Part B, Section 6.4.  The most significant 14 bits are reserved and must be zero.
 
