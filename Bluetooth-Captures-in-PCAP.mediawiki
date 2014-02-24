@@ -140,11 +140,11 @@ The '''Corrected Header Bits''' field is an unsigned integer indicating the numb
 
 The '''Corrected Payload Bits''' field is a signed integer indicating the number of errored and corrected bits in the captured BT payload.  Interpretation of this field corresponds to the '''Payload Transport Rate'''. The value ranges from 0 to 80 when the BT payload was captured at R=1/3 as per Bluetooth specification Volume 2, Part B, Section 7.4.  The value ranges from -360 to +180 when the BT payload was captured at R=2/3 as per Bluetooth specification Volume 2, Part B, Section 7.5.  A negative number indicates the field absolute value is the sum of the number of corrected and uncorrectable bits.
 
-The '''Lower Address Part''' field is the 24-bit value recovered from the captured SYNC WORD as defined in Bluetooth specification Volume 2, Part B, Section 6.3.3.  The most significant byte of this field is reserved.
+The '''Lower Address Part''' field is the 24-bit value recovered from the captured SYNC WORD as defined in Bluetooth specification Volume 2, Part B, Section 6.3.3.  The most significant byte of this field is reserved and must be zero.
 
-The '''Reference LAP''' field corresponds to the '''Lower Address Part''' configured into the capture tool that led to the capture of this packet.  The most significant byte of this field is reserved.
+The '''Reference LAP''' field corresponds to the '''Lower Address Part''' configured into the capture tool that led to the capture of this packet.  The most significant byte of this field is reserved and mist be zero.
 
-The '''BT Packet Header''' field is the 18-bit value recovered from the packet capture, and is defined in Bluetooth specification Volume 2, Part B, Section 6.4.  The most significant 14 bits are reserved.
+The '''BT Packet Header''' field is the 18-bit value recovered from the packet capture, and is defined in Bluetooth specification Volume 2, Part B, Section 6.4.  The most significant 14 bits are reserved and must be zero.
 
 The '''Flags''' field represents packed bits defined as follows.
 
@@ -162,7 +162,7 @@ The '''Flags''' field represents packed bits defined as follows.
 * <tt>0x1000</tt> indicates the MIC portion of the decrypted '''BR or EDR Payload''' was checked
 * <tt>0x2000</tt> indicates the MIC portion of the decrypted '''BR or EDR Payload''' passed its check
 
-All other bit positions of the '''Flags''' field are reserved.
+All other bit positions of the '''Flags''' field are reserved and must be zero.
 
 
 The decoded '''BR or EDR Payload''' optionally follows the previous fields, and is formatted as detailed in Bluetooth specification Volume 2, Part B, Section 6.  The packet is decoded per Bluetooth specification Volume 2, Part B, Section 7.  All multi-octet values in the '''BR or EDR Payload''' are always expressed in little-endian format, as is the normal Bluetooth practice.
@@ -261,7 +261,7 @@ The '''Flags''' field represents packed bits defined as follows.
 * <tt>0x1000</tt> indicates the MIC portion of the decrypted '''LE Packet''' was checked
 * <tt>0x2000</tt> indicates the MIC portion of the decrypted '''LE Packet''' passed its check
 
-All other bit positions of the '''Flags''' field are reserved.
+All other bit positions of the '''Flags''' field are reserved and must be zero.
 
 
 The '''LE Packet''' follows the previous fields, and is formatted as detailed in Bluetooth specification Volume 6, Part B, Section 2, but does not include the preamble.  All multi-octet values in the '''LE Packet''' are always expressed in little-endian format, as is the normal Bluetooth practice.
@@ -283,4 +283,3 @@ typedef struct _pcap_bluetooth_le_ll_header {
 } pcap_bluetooth_le_ll_header;
 </pre>
 |}
-
