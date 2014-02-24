@@ -25,21 +25,21 @@ Often there is meta-information that is recovered during the Bluetooth air captu
 
 Some of these session-oriented data have time-windows that bound their applicability.  A timestamp pair is used to define such a window.  Timestamps are stored in same precision as indicated in ts_resol field of the [http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html#sectionidb capture interface].  When both timestamps are equal (e.g. both zero), the meta-datum applies for the entire capture session.
 
-== BR/EDR ==
-* BR_ADDR of a known device within the capture (6 bytes)
-** LAP is always non-zero, UAP and NAP are non-zero if known
-* link-key info: link-key (16 bytes) + 2 BR_ADDR (12 bytes) + 2 timestamps (16 bytes)
-* E0 encryption info: BR_ADDR (6 bytes) + 2 timestamps (16 bytes) + keylen (1 bytes) + key (N bytes)
-* master clock info: BR_ADDR (6 bytes) + CLK (4 bytes) + timestamp (8 bytes)
-** single timestamp indicates the instant of the indicated CLK value applies for the indicated BR_ADDR
-* AES-CCM session info: session key (16 bytes) + nonce (13 bytes) + BR_ADDR (6 bytes) + 2 timestamps (16 bytes)
-* RF band aliasing topology, used e.g. with gr-bluetooth
-
-== LE ==
-* connection info (36 bytes) + 2 timestamps (16 bytes)
-** 36 bytes formatted the same as the CONNECT_REQ PDU as per Vol 6, Part B, 2.3
-* AES-CCM session info: session key (16 bytes) + nonce (13 bytes) + AA (4 bytes) + 2 timestamps (16 bytes)
-* RF band aliasing topology, used e.g. with gr-bluetooth
+== Under Consideration ==
+* BR/EDR
+** BR_ADDR of a known device within the capture (6 bytes)
+*** LAP is always non-zero, UAP and NAP are non-zero if known
+** link-key info: link-key (16 bytes) + 2 BR_ADDR (12 bytes) + 2 timestamps (16 bytes)
+** E0 encryption info: BR_ADDR (6 bytes) + 2 timestamps (16 bytes) + keylen (1 bytes) + key (N bytes)
+** master clock info: BR_ADDR (6 bytes) + CLK (4 bytes) + timestamp (8 bytes)
+*** single timestamp indicates the instant of the indicated CLK value applies for the indicated BR_ADDR
+** AES-CCM session info: session key (16 bytes) + nonce (13 bytes) + BR_ADDR (6 bytes) + 2 timestamps (16 bytes)
+** RF band aliasing topology, used e.g. with gr-bluetooth
+* LE
+** connection info (36 bytes) + 2 timestamps (16 bytes)
+*** 36 bytes formatted the same as the CONNECT_REQ PDU as per Vol 6, Part B, 2.3
+** AES-CCM session info: session key (16 bytes) + nonce (13 bytes) + AA (4 bytes) + 2 timestamps (16 bytes)
+** RF band aliasing topology, used e.g. with gr-bluetooth
 
 = Allocated DLTs =
 Common to the following pseudoheaders:
