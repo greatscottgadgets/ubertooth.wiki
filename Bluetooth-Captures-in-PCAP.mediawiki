@@ -79,6 +79,16 @@ an applicable FHS packet.
 
 
 
+The '''LAP''' field is the Lower Address Part of the the Bluetooth device address, as per Bluetooth spec Volume 2, Part B, Section 1.2.
+
+The '''UAP''' field is the Upper Address Part of the the Bluetooth device address, as per Bluetooth spec Volume 2, Part B, Section 1.2.
+
+The '''NAP''' field is the Network Address Part of the the Bluetooth device address, as per Bluetooth spec Volume 2, Part B, Section 1.2.
+
+The '''UAP_mask''' field has its bits set to indicate which bits of the UAP are known with certainty.
+
+The '''NAP_valid''' field is a flag in the least-significant bit that indicates whether the '''NAP''' field is populated with valid data.  All other bits of this field are reserved and must be zero.
+
 
 === C Structure ===
 
@@ -91,6 +101,64 @@ typedef struct _brder_bdaddr {
         uint16_t NAP;
         uint8_t  UAP_mask;
         uint8_t  NAP_valid;
+} bredr_bdaddr;
+</pre>
+|}
+
+
+== BREDR_CLK ==
+
+This record provides Bluetooth Clock alignment information.
+
+The information record is formed from part of a Bluetooth FHS packet,
+with a capture timestamp in the same format and precision as the
+PCAPNG packets.
+
+
+=== Option Structure ===
+
+{|
+|-
+|<pre>
+ 0                   1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|            0xd341             |              16               |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                                                               |
+|                     alignment timestamp                       |
+|                                                               |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                    LAP                        |      UAP      |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                              CLK                              |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+</pre>
+|}
+
+=== Description ===
+
+
+
+The '''Alignment Timestamp''' is a nanosecond resolution timestamp that serves as a reference point for '''CLK''' associated with the Bluetooth master device referenced by '''LAP''' and '''UAP'''.
+
+The '''LAP''' field is the Lower Address Part of the the Bluetooth device address, as per Bluetooth spec Volume 2, Part B, Section 1.2.
+
+The '''UAP''' field is the Upper Address Part of the the Bluetooth device address, as per Bluetooth spec Volume 2, Part B, Section 1.2.
+
+The '''CLK''' field is the native clock of the Bluetooth device, with bits 0-1 and bits 28-31 always zero.
+
+
+=== C Structure ===
+
+{|
+|-
+|<pre>
+typedef struct _brder_bdaddr {
+        uint64_t ns;
+        uint8_t  LAP[3];
+        uint8_t  UAP;
+        uint32_t CLK;
 } bredr_bdaddr;
 </pre>
 |}
@@ -263,8 +331,6 @@ typedef struct _le_ll_connection_info {
 * BR/EDR
 ** link-key info: link-key (16 bytes) + 2 BR_ADDR (12 bytes) + 2 timestamps (16 bytes)
 ** E0 encryption info: BR_ADDR (6 bytes) + 2 timestamps (16 bytes) + keylen (1 bytes) + key (N bytes)
-** master clock info: BR_ADDR (6 bytes) + CLK (4 bytes) + timestamp (8 bytes)
-*** single timestamp indicates the instant of the indicated CLK value applies for the indicated BR_ADDR
 ** AES-CCM session info: session key (16 bytes) + nonce (13 bytes) + BR_ADDR (6 bytes) + 2 timestamps (16 bytes)
 * LE
 ** AES-CCM session info: session key (16 bytes) + nonce (13 bytes) + AA (4 bytes) + 2 timestamps (16 bytes)
