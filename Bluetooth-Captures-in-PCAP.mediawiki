@@ -19,7 +19,7 @@ Five areas of receiver metadata were contemplated to assist in packet classifica
 
 Since the current ubertooth can recover BR and LE packets, but not EDR payloads, there was also a need to indicate whether the EDR data is present in the packet capture.
 
-= Session Meta Information =
+= Session Meta Information (Proposed) =
 
 Often there is meta-information that is recovered during the Bluetooth air capture, during post-processing, or provided out-of-band.  Here we enumerate [http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html#sectionopt pcapng options] for use within the [ http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html#sectionidb interface description block] for Bluetooth captures.
 
