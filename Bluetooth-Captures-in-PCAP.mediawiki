@@ -21,9 +21,11 @@ Since the current ubertooth can recover BR and LE packets, but not EDR payloads,
 
 = Session Meta Information (Proposed) =
 
-Often there is meta-information that is recovered during the Bluetooth air capture, during post-processing, or provided out-of-band.  Here we enumerate [http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html#sectionopt pcapng options] for use within the [ http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html#sectionidb interface description block] for Bluetooth captures.
+Often there is meta-information that is recovered during the Bluetooth air capture, during post-processing, or provided out-of-band.  Here we enumerate [http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html#sectionopt PCAPNG options] for use within the [ http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html#sectionidb interface description block] for Bluetooth captures.
 
 Some of these session-oriented data have time-windows that bound their applicability.  A timestamp pair is used to define such a window.  Timestamps are stored in same precision as indicated in ts_resol field of the [http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html#sectionidb capture interface].  When both timestamps are equal (e.g. both zero), the meta-datum applies for the entire capture session.
+
+PCAPNG options with MSB set are available for local use.  We simply state that the interface options enumerated below are local to the DLTs allocated for Bluetooth RF captures.  The most-significant byte for all interface option codes below is 0xd3, which was selected as unlikely to conflict with other local interface options that might be in use in PCAPNG generally. The ranges of least-significant bytes allocated below to option codes are: general Bluetooth is 0x0-0x3f, BR/EDR is 0x40-0x7f, and LE is 0x80-0xbf, with 0xc0-0xff reserved.
 
 == BREDR_BD_ADDR ==
 
