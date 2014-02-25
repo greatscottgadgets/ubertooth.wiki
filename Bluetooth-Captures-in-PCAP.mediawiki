@@ -391,7 +391,10 @@ The remaining fields are specific to the BR/EDR and LE capture process, includin
 |        (4 Octets)         |
 +---------------------------+
 |       Reference LAP       |
-|        (4 Octets)         |
+|        (3 Octets)         |
++---------------------------+
+|       Reference UAP       |
+|         (1 Octet)         |
 +---------------------------+
 |     BT Packet Header      |
 |        (4 Octets)         |
@@ -436,7 +439,9 @@ The '''Corrected Payload Bits''' field is a signed integer indicating the number
 
 The '''Lower Address Part''' field is the 24-bit value recovered from the captured SYNC WORD as defined in Bluetooth specification Volume 2, Part B, Section 6.3.3.  The most significant byte of this field is reserved and must be zero.
 
-The '''Reference LAP''' field corresponds to the '''Lower Address Part''' configured into the capture tool that led to the capture of this packet.  The most significant byte of this field is reserved and must be zero.
+The '''Reference LAP''' field corresponds to the '''Lower Address Part''' configured into the capture tool that led to the capture of this packet.
+
+The '''Reference UAP''' field corresponds to the '''Upper Address Part''' configured into the capture tool and corresponds to the '''Reference LAP'''.
 
 The '''BT Packet Header''' field is the 18-bit value recovered from the packet capture, and is defined in Bluetooth specification Volume 2, Part B, Section 6.4.  The most significant 14 bits are reserved and must be zero.
 
@@ -449,6 +454,7 @@ The '''Flags''' field represents packed bits defined as follows.
 * <tt>0x0010</tt> indicates the '''Reference LAP''' is valid and led to this packet being captured
 * <tt>0x0020</tt> indicates the '''BR or EDR Payload''' is present and follows this field
 * <tt>0x0040</tt> indicates the '''RF Channel''' field is subject to aliasing
+* <tt>0x0080</tt> indicates the '''Reference UAP''' field is valid for HEC and CRC checking
 * <tt>0x0100</tt> indicates the HEC portion of the '''BT Packet Header''' was checked
 * <tt>0x0200</tt> indicates the HEC portion of the '''BT Packet Header''' passed its check
 * <tt>0x0400</tt> indicates the CRC portion of the '''BR or EDR Payload''' was checked
@@ -476,7 +482,7 @@ typedef struct _pcap_bluetooth_bredr_bb_header {
         uint8_t corrected_header_bits; 
         int16_t corrected_payload_bits;
         uint32_t lap;
-        uint32_t ref_lap;
+        uint32_t ref_lap_uap;
         uint32_t bt_header;
         uint16_t flags;
         uint8_t  br_edr_payload[0];
