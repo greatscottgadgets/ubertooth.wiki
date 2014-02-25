@@ -25,6 +25,71 @@ Often there is meta-information that is recovered during the Bluetooth air captu
 
 Some of these session-oriented data have time-windows that bound their applicability.  A timestamp pair is used to define such a window.  Timestamps are stored in same precision as indicated in ts_resol field of the [http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html#sectionidb capture interface].  When both timestamps are equal (e.g. both zero), the meta-datum applies for the entire capture session.
 
+== BT_WIDEBAND_RF_INFO ==
+
+Some capture tools, e.g. gr-bluetooth, allow for intentional aliasing
+such that multiple Bluetooth channels appear as superimposed images
+within a relatively narrow baseband.
+
+Here we define a generic wideband RF information structure so aliasing
+conditions may be recorded in the PCAPNG capture file.
+
+A post-processing or display tool might use this information to
+indicate the set of possible RF channels ascribed to each captured
+packet.  BT_WIDEBAND_RF_INFO only applies to packets captured under
+the applicable interface, where the packet's Flags field indicates the
+RF channel was subject to aliasing.
+
+
+=== Option Structure ===
+
+{|
+|-
+|<pre>
+ 0                   1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|            0xd300             |              16               |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                   centre frequency in Hz                      |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                   analog bandwidth in Hz                      |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                 intermediate frequency in Hz                  |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                  sampling bandwidth in Hz                     |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+</pre>
+|}
+
+=== Description ===
+
+
+
+The '''Centre Frequency''' field determines the centre of the RF capture, in Hz.
+
+The '''Analog Bandwidth''' field determines the passband width of the analog section employed in the capture tool.  It is measured from band centre to the band edge, in Hz.
+
+The '''Intermediate Frequency''' field determines the intermediate carrier frequency used in the analog receiver, relative to the '''Centre Frequency''', in Hz.
+
+The '''Sampling Bandwidth''' field determines the digital sampling bandwidth employed in the capture tool, in Hz.
+
+
+=== C Structure ===
+
+{|
+|-
+|<pre>
+typedef struct _bt_wideband_rf_info {
+        uint32_t centre_freq_hz;
+        uint32_t analog_bw_hz;
+        int32_t  intermediate_freq_hz;
+        uint32_t sampling_bw_hz;
+} bt_wideband_rf_info;
+</pre>
+|}
+
+
 == LE_LL_CONNECTION_INFO ==
 
 This record provides context for a BTLE connection so that a
@@ -124,8 +189,6 @@ typedef struct _le_ll_connection_info {
 |}
 
 == Under Development ==
-* Common
-** RF band aliasing topology, used e.g. with gr-bluetooth
 * BR/EDR
 ** BR_ADDR of a known device within the capture (6 bytes)
 *** LAP is always non-zero, UAP and NAP are non-zero if known
