@@ -19,6 +19,102 @@ Five areas of receiver metadata were contemplated to assist in packet classifica
 
 Since the current ubertooth can recover BR and LE packets, but not EDR payloads, there was also a need to indicate whether the EDR data is present in the packet capture.
 
+= Capture Use Cases Summarized =
+
+The following use cases apply to both full-band and narrowband capture strategies.  There are no particular restrictions imposed under full-band captures.  However, for a narrowband captures (e.g. Ubertooth):
+* learning implies the tool transitions from receiving a static channel, or surveying channels, to following particular hop sequence(s), and
+* limited hop sequence(s) (piconets/access addresses) may be followed at a given time.
+
+Hybrid captures are also supported by these use cases and capture formats.  For example, one may configure several narrowband (e.g. Ubertooth) or partial-band (e.g. gr-bluetooth) captures, on static channels, and perform post-processing on the set of capture files (either PCAP or PCAPNG).  A similar hybrid arrangement is possible to post-process several narrowband capture tools following different hop sequences.
+
+Use cases involving encryption are TBD.
+
+== BR/EDR ==
+
+{|
+|-
+! Name
+! Description
+! Comments
+! Packets De-whitened?
+! Reference LAP
+! Reference UAP
+! HEC/CRC checking
+|-
+| Promiscuous capture without learning
+| All packets that meet the configured RF criteria (e.g. signal strength or SNR), and meet the configured criteria for access-code offenses (e.g. preamble, trailer must be valid), are ''decoded'' and stored in the capture file.
+| Either PCAP or PCAPNG is equally useful.  Capture file may be very large.  Post-processing necessary to recover UAP per LAP, and CLK per LAP/UAP, and filter packets of interest.
+| No
+| Invalid
+| Invalid
+| No
+|-
+| Promiscuous capture with learning
+| Initially operates as above, but as capture tool recovers LAPs, and the associated UAP, and CLK parameters, it is able to perform more processing per packet.
+| PCAP or PCAPNG may be used, but the latter is more useful since it includes a record of the capture tool's learning process.  Post-processing similar to above may back-annotate, de-whiten, and integrity-check packets captured before the parameters were learned.  Essentially, the post-processing mentioned above is split between capture-time and post-capture-time.
+| Initially no, later yes
+| Initially invalid, later known
+| Initially invalid, later known
+| Initially no, later optionally performed
+|-
+| Capture of targeted LAPs, with and without learning
+| Only captures packets with an access code that includes the targeted LAPs, with a configured tolerance for access code bit errors.  The capture tool may or may not attempt to learn the UAP and CLK parameters per configured LAP.
+| This is simply a stricter version of the promiscuous captures, where the access code triggering capture is targeted, resulting in a much smaller capture file for the same traffic pattern.  Whether the capture tool learns or not, post-processing is useful to back-annotate, modify, and filter packets.
+| Initially no, later yes with learning
+| Valid
+| Initially invalid, later known with learning
+| Initially no, later optionally performed with learning
+|-
+| Capture of targeted LAP/UAPs, with and without learning
+| Operates as above, except the configured LAP/UAPs are used for all packet capture processing.  The capture tool may or may not attempt to learn the CLK alignment per LAP/UAP.
+| This is an accelerated version of targeted LAPs, where the associated UAP is not learned.
+| Initially no, later yes with learning
+| Valid
+| Valid
+| Initially no, later optionally performed with learning
+|-
+| Capture of known master devices
+| Operates as above, except the master devices' internal state (BD_ADDR, CLK) is known at capture time.
+| There is no need to passively learn any piconet parameters.
+| Yes
+| Valid
+| Valid
+| Optionally performed
+|}
+
+== LE ==
+
+{|
+|-
+! Name
+! Description
+! Comments
+! Packets De-whitened?
+! Reference AA
+! CRC checking
+|-
+| Promiscuous capture without learning
+| All packets that meet the configured RF criteria (e.g. signal strength or SNR), and meet the configured criteria for access address offenses (e.g. preamble must be valid, access address must be well-formed), are stored in the capture file.  The captured packets are optionally de-whitened.
+| Either PCAP or PCAPNG is equally useful.  Capture file may be very large.  Post-processing necessary to recover connection parameters, and filter packets of interest.
+| Optional
+| Valid for Advertising channels only
+| Optionally performed for Advertising channels only
+|-
+| Promiscuous capture with learning
+| Initially operates as above, except access addresses are learned by the capture tool, e.g. by accumulating candidates on Data channels or processing CONNECT_REQ PDUs on Advertising channels.
+| Access addresses learned by profiling Data channels cannot be CRC-checked, because the CRCInit parameter is unknown.
+| Yes (but optional)
+| Initially valid for Advertising channels only, but later valid for Data channels as access addresses are learned
+| Optionally performed for Advertising channels or Data channels where CRCInit is known for the access address
+|-
+| Targeted capture
+| Specific BD_ADDRs are selected, and the associated access addresses are whitelisted for capture when data from a CONNECT_REQ PDU involving those BD_ADDRs is processed
+| The contents of the CONNECT_REQ PDU may be found by capturing Advertising channels or configured into the capture tool directly.
+| Yes (but optional)
+| Valid
+| Optionally performed
+|}
+
 = Session Meta Information (Proposed) =
 
 Often there is meta-information that is recovered during the Bluetooth air capture, during post-processing, or provided out-of-band.  Here we enumerate [http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html#sectionopt PCAPNG options] for use within the [ http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html#sectionidb interface description block] for Bluetooth captures.
