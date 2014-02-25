@@ -25,6 +25,77 @@ Often there is meta-information that is recovered during the Bluetooth air captu
 
 Some of these session-oriented data have time-windows that bound their applicability.  A timestamp pair is used to define such a window.  Timestamps are stored in same precision as indicated in ts_resol field of the [http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html#sectionidb capture interface].  When both timestamps are equal (e.g. both zero), the meta-datum applies for the entire capture session.
 
+== BREDR_BD_ADDR ==
+
+This record provides Bluetooth device addresses (BD_ADDRs) that may be
+present in the packet capture.  BD_ADDRs are useful in post-processing
+or display tools to provide unique identification of the devices
+involved in piconet communication.
+
+Device addresses may be recovered by the capture tool or provided by
+the user as a parameter to the capture session.  In either case, this
+BREDR_BD_ADDR record may appear in the PCAPNG capture file.
+
+When recovered by the capture tool, the UAP may be partly recovered by
+determining the channel hop sequence.  Only the 4 least-significant
+bits of the UAP are used in hop-sequence determination.  UAPs are also
+used in the BR/EDR Header Error Check, and payload Cyclic Redundancy
+Check generation, and may be recovered by accumulating candidates from
+the captured Bluetooth packets.  In these cases, the UAP recorded may
+be masked to indicate which bits are known with certainty.
+
+The UAP and NAP are available in the clear as fields within the FHS
+Packet.  When captured directly, or when provided as a capture session
+parameter, the UAP and NAP may be recorded with certainty (all mask
+bits set).
+
+The capture tool may store multiple records for the same BD_ADDR, as
+long as subsequent records indicate more certainty in the known UAP
+bits or add a known NAP.  This sort of situation might occur if a
+capture tool starts out without knowing any UAP bits, then determines
+some UAP bits from hop-sequence following, more UAP bits from HEC and
+CRC prediction, and finally the full BD_ADDR contents after capturing
+an applicable FHS packet.
+
+
+=== Option Structure ===
+
+{|
+|-
+|<pre>
+ 0                   1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|            0xd340             |               8               |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                    LAP                        |      UAP      |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|              NAP              |   UAP_mask    |   NAP_valid   |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+</pre>
+|}
+
+=== Description ===
+
+
+
+
+=== C Structure ===
+
+{|
+|-
+|<pre>
+typedef struct _brder_bdaddr {
+        uint8_t  LAP[3];
+        uint8_t  UAP;
+        uint16_t NAP;
+        uint8_t  UAP_mask;
+        uint8_t  NAP_valid;
+} bredr_bdaddr;
+</pre>
+|}
+
+
 == BT_WIDEBAND_RF_INFO ==
 
 Some capture tools, e.g. gr-bluetooth, allow for intentional aliasing
@@ -190,8 +261,6 @@ typedef struct _le_ll_connection_info {
 
 == Under Development ==
 * BR/EDR
-** BR_ADDR of a known device within the capture (6 bytes)
-*** LAP is always non-zero, UAP and NAP are non-zero if known
 ** link-key info: link-key (16 bytes) + 2 BR_ADDR (12 bytes) + 2 timestamps (16 bytes)
 ** E0 encryption info: BR_ADDR (6 bytes) + 2 timestamps (16 bytes) + keylen (1 bytes) + key (N bytes)
 ** master clock info: BR_ADDR (6 bytes) + CLK (4 bytes) + timestamp (8 bytes)
