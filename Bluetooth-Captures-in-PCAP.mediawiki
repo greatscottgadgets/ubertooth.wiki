@@ -79,7 +79,7 @@ an applicable FHS packet.
 
 === Description ===
 
-
+The option code and length are expressed in the native endianness used by PCAPNG.  All multi-octet fields defined below are expressed in little-endian format.
 
 The '''LAP''' field is the Lower Address Part of the the Bluetooth device address, as per Bluetooth spec Volume 2, Part B, Section 1.2.
 
@@ -110,11 +110,21 @@ typedef struct _brder_bdaddr {
 
 == BREDR_CLK ==
 
-This record provides Bluetooth Clock alignment information.
+This record provides Bluetooth Clock alignment information.  The
+alignment timestamp used in this record is the same precision as the
+PCAPNG interface header indicates.
 
-The information record is formed from part of a Bluetooth FHS packet,
-with a capture timestamp in the same format and precision as the
-PCAPNG packets.
+Some capture tools estimate the master device clock by inspecting
+packets and building confidence in the estimate.  This record provides
+a mask that has bits set for known master clock bits.  This
+distinguishes known bits from unknown bits as the master clock
+estimate improves.  Consequently, multiple BREDR_CLK records may
+appear in the PCAPNG capture file for the same LAP/UAP, provided that
+subsequent entries offer a better estimate of the device clock.
+
+The information record may be formed as a result of capturing a
+Bluetooth FHS packet, in which case the CLK_mask should indicate all
+CLK bits are known.
 
 
 === Option Structure ===
@@ -125,30 +135,34 @@ PCAPNG packets.
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|            0xd341             |              16               |
+|            0xd341             |              20               |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                                                               |
-|                     alignment timestamp                       |
+|                      alignment timestamp                      |
 |                                                               |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                    LAP                        |      UAP      |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                              CLK                              |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                            CLK_mask                           |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 </pre>
 |}
 
 === Description ===
 
+The option code and length are expressed in the native endianness used by PCAPNG.  All multi-octet fields defined below are expressed in little-endian format.
 
-
-The '''Alignment Timestamp''' is a nanosecond resolution timestamp that serves as a reference point for '''CLK''' associated with the Bluetooth master device referenced by '''LAP''' and '''UAP'''.
+The '''Alignment Timestamp''' is a PCAPNG-resolution timestamp that serves as a reference point for '''CLK''' associated with the Bluetooth master device referenced by '''LAP''' and '''UAP'''.
 
 The '''LAP''' field is the Lower Address Part of the the Bluetooth device address, as per Bluetooth spec Volume 2, Part B, Section 1.2.
 
 The '''UAP''' field is the Upper Address Part of the the Bluetooth device address, as per Bluetooth spec Volume 2, Part B, Section 1.2.
 
 The '''CLK''' field is the native clock of the Bluetooth device, with bits 0-1 and bits 28-31 always zero.
+
+The '''CLK_mask''' field determines which bits of '''CLK''' are valid, with bits 0-1 and bits 28-31 always zero.
 
 
 === C Structure ===
@@ -161,6 +175,7 @@ typedef struct _brder_bdaddr {
         uint8_t  LAP[3];
         uint8_t  UAP;
         uint32_t CLK;
+        uint32_t CLK_mask;
 } bredr_bdaddr;
 </pre>
 |}
@@ -205,7 +220,7 @@ RF channel was subject to aliasing.
 
 === Description ===
 
-
+The option code and length are expressed in the native endianness used by PCAPNG.  All multi-octet fields defined below are expressed in little-endian format.
 
 The '''Centre Frequency''' field determines the centre of the RF capture, in Hz.
 
