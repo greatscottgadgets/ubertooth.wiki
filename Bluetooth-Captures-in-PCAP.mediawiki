@@ -25,7 +25,107 @@ Often there is meta-information that is recovered during the Bluetooth air captu
 
 Some of these session-oriented data have time-windows that bound their applicability.  A timestamp pair is used to define such a window.  Timestamps are stored in same precision as indicated in ts_resol field of the [http://www.winpcap.org/ntar/draft/PCAP-DumpFileFormat.html#sectionidb capture interface].  When both timestamps are equal (e.g. both zero), the meta-datum applies for the entire capture session.
 
-== Under Consideration ==
+== LE_LL_CONNECTION_INFO ==
+
+This record provides context for a BTLE connection so that a
+post-processor or display tool may perform a more in-depth packet
+analysis.  The following fields may be applied:
+* InitA, the initiator's public or random device address, may be used to connect packets with a device
+* AdvA, the advertiser's public or random device address, may be used to connect packets with a device
+* AA, the access address, connects a given LE packet to the rest of the data in this record (since all LE packets contain an AA field)
+* CRCInit, the 24-bit LFSR initial value, may be used to verify per-packet CRC integrity
+* WinSize, WinOffset, Interval, and Latency may be used to verify adherence to RF transmission rules
+* Timeout may be used to infer connection loss when packets are absent
+* ChM, the allowable RF channel map, and Hop, may be used to verify the RF hop sequence
+
+The format of this record matches the CONNECT_REQ PDU used in the LE
+link layer.  It is anticipated records of this nature would accrue in
+the capture file as follows:
+# when a CONNECT_REQ PDU is captured, a record is stored with the PDU contents, and the capture tool considers the values current for the indicated AA
+# when a LL_CONNECTION_UPDATE_REQ PDU is captured after a CONNECT_REQ PDU, for the same AA:
+## a new record is created, updating the WinSize, WinOffset, Interval, Latency, and Timeout fields
+## the valid-from timestamp is determined by the Instant parameter of the LL_CONNECTION_UPDATE_REQ PDU
+## the other parameters in this record are populated with those values already considered current
+## at the indicated instant, capture tool considers the updated values current for the indicated AA
+# when a LL_CHANNEL_MAP_REQ PDU is captured after a CONNECT_REQ PDU, for the same AA:
+## a new record is created, updating the ChM field
+## the valid-from timestamp is determined by the Instant parameter of the LL_CHANNEL_MAP_REQ PDU
+## the other parameters in this record are populated with those values already considered current
+## at the indicated instant, capture tool considers the updated ChM current for the indicated AA
+
+It is noted that an LE packet capture may contain all the information
+necessary to synthesize these records.  Therefore, these records may
+be created during capture or afterwards, as a post-processing step.
+In the latter case, a classic PCAP file may be converted to PCAPNG.
+
+
+=== Option Structure ===
+
+{|
+|-
+|<pre>
+ 0                   1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|            0xd380             |              42               |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                                                               |
+|                    valid from timestamp                       |
+|                                                               |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                                                               |
+|            InitA              +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                               |                               |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+             AdvA              |
+|                                                               |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                              AA                               |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                     CRCInit                   |    WinSize    |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|            WinOffset          |           Interval            |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|             Latency           |           Timeout             |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                                                               |
+|    ChM        +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|               |   Hop+SCA     |             pad               |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+</pre>
+|}
+
+=== Description ===
+
+The definition of the fields are found in the Bluetooth
+specification Volume 6, Part B, Sections 2.3.3.1, 2.4.2.1, and
+2.4.2.2.
+
+
+=== C Structure ===
+
+{|
+|-
+|<pre>
+typedef struct _le_ll_connection_info {
+        uint64_t valid_from_ts;
+        uint8_t  InitA[6];
+        uint8_t  AdvA[6];
+        uint32_t AA;
+        uint8_t  CRCInit[3];
+        uint8_t  WinSize;
+        uint16_t WinOffset;
+        uint16_t Interval;
+        uint16_t Latency;
+        uint16_t Timeout;
+        uint8_t  ChM[5];
+        uint8_t  HopAndSCA;
+} le_ll_connection_info;
+</pre>
+|}
+
+== Under Development ==
+* Common
+** RF band aliasing topology, used e.g. with gr-bluetooth
 * BR/EDR
 ** BR_ADDR of a known device within the capture (6 bytes)
 *** LAP is always non-zero, UAP and NAP are non-zero if known
@@ -34,12 +134,8 @@ Some of these session-oriented data have time-windows that bound their applicabi
 ** master clock info: BR_ADDR (6 bytes) + CLK (4 bytes) + timestamp (8 bytes)
 *** single timestamp indicates the instant of the indicated CLK value applies for the indicated BR_ADDR
 ** AES-CCM session info: session key (16 bytes) + nonce (13 bytes) + BR_ADDR (6 bytes) + 2 timestamps (16 bytes)
-** RF band aliasing topology, used e.g. with gr-bluetooth
 * LE
-** connection info (36 bytes) + 2 timestamps (16 bytes)
-*** 36 bytes formatted the same as the CONNECT_REQ PDU as per Vol 6, Part B, 2.3
 ** AES-CCM session info: session key (16 bytes) + nonce (13 bytes) + AA (4 bytes) + 2 timestamps (16 bytes)
-** RF band aliasing topology, used e.g. with gr-bluetooth
 
 = Allocated DLTs =
 Common to the following pseudoheaders:
