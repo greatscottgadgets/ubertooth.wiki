@@ -542,6 +542,7 @@ The '''Payload Transport Rate''' field represents a column of Bluetooth specific
 * <tt>0x2.</tt> indicates the packet logical transport is eSCO
 * <tt>0x3.</tt> indicates the packet logical transport is ACL
 * <tt>0x4.</tt> indicates the packet logical transport is CSB
+* <tt>0xff</tt> indicates this is an ID packet so '''BT Packet Header''' is ignored and there is no payload
 
 All other values of the '''Payload Transport Rate''' field are reserved.
 
@@ -560,7 +561,7 @@ The '''BT Packet Header''' field is the 18-bit value recovered from the packet c
 
 The '''Flags''' field represents packed bits defined as follows.
 
-* <tt>0x0001</tt> indicates the '''BR or EDR Payload''' is de-whitened
+* <tt>0x0001</tt> indicates the '''BT Packet Header''' and '''BR or EDR Payload''' are de-whitened
 * <tt>0x0002</tt> indicates the '''Signal Power''' field is valid
 * <tt>0x0004</tt> indicates the '''Noise Power''' field is valid
 * <tt>0x0008</tt> indicates the '''BR or EDR Payload''' is decrypted
