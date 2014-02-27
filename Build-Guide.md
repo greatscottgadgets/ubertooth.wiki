@@ -86,7 +86,7 @@ sudo apt-get install wireshark wireshark-dev libwireshark3 libwireshark-dev cmak
 cd libbtbb-2014-02-R2/wireshark/plugins/btbb
 mkdir build
 cd build
-cmake -DCMAKE_INSTALL_LIBDIR=/usr/lib/wireshark/libwireshark1/plugins ..
+cmake -DCMAKE_INSTALL_LIBDIR=/usr/lib/wireshark/libwireshark3/plugins ..
 make
 sudo make install
 ```
