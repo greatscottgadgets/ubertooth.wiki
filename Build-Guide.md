@@ -80,13 +80,13 @@ Add "pcapbtbb" to the "logtypes=..." line in kismet.conf
 
 Wireshark
 ---------
-The Wireshark plugin allows Bluetooth baseband traffic that has been captured using Kismet to be analysed and disected within the Wireshark GUI. It is built separately from the rest of the Ubertooth and libbtbb software:
+The Wireshark plugin allows Bluetooth baseband traffic that has been captured using Kismet to be analysed and disected within the Wireshark GUI. It is built separately from the rest of the Ubertooth and libbtbb software.  The directory passed to cmake as ```MAKE_INSTALL_LIBDIR``` varies from system to system, but it should be the location of existing Wireshark plugins, such as ```asn1.so``` and ```ethercat.so```
 ```
 sudo apt-get install wireshark wireshark-dev libwireshark3 libwireshark-dev cmake
 cd libbtbb-2014-02-R2/wireshark/plugins/btbb
 mkdir build
 cd build
-cmake -DCMAKE_INSTALL_LIBDIR=/usr/lib/wireshark/libwireshark3/plugins ..
+cmake -DCMAKE_INSTALL_LIBDIR=/usr/lib/x86_64-linux-gnu/wireshark/libwireshark3/plugins ..
 make
 sudo make install
 ```
