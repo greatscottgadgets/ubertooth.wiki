@@ -7,11 +7,11 @@ There are some prerequisites that need to be installed before building libbtbb a
 
 Debian / Ubuntu
 ```
-sudo apt-get install cmake libusb-1.0-0-dev make gcc
+sudo apt-get install cmake libusb-1.0-0-dev make gcc libbluetooth-dev
 ```
 Fedora / Red Hat
 ```
-su -c "yum install libusb1-devel make gcc pyusb wget tar"
+su -c "yum install libusb1-devel make gcc pyusb wget tar libbluetooth-devel"
 ```
 Mac OS X users can use either MacPorts or Homebrew to install the required packages:
 ```
@@ -52,14 +52,6 @@ cd build
 cmake ..
 make
 sudo make install
-```
-
-If using the ubertooth-follow tool, the Bluetooth library headers are required and the tools need to be built with the "clock_debug" flag set:
-```
-sudo apt-get install libbluetooth-dev
-cd ubertooth-2014-02-R2/host/build
-make clock_debug=true
-sudo make clock_debug=true install
 ```
 
 Kismet
