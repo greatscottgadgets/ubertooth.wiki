@@ -1,0 +1,22 @@
+You can capture BLE in Wireshark with standard Wireshark builds. This guide assumes Linux.
+
+1. Run the command: `mkfifo /tmp/pipe`
+2. Open Wireshark
+3. Click Capture -> Options
+4. Click "Manage Interfaces" button on the right side of the window
+5. Click the "New" button
+6. In the "Pipe" text box, type "/tmp/pipe"
+7. Click Save, then click Close
+8. Click "Start"
+
+In a terminal, run ubertooth-btle:
+
+    ubertooth-btle -f -c /tmp/pipe
+
+In the Wireshark window you should see packets scrolling by.
+
+Useful filters:
+
+    btle.type == 0x05 || (btle.data && btle.length > 0) 
+
+Connection requests and non-zero data packets.
