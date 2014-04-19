@@ -1,8 +1,12 @@
 Welcome to the Ubertooth wiki!
 
- * [Getting Started](http://ubertooth.sourceforge.net/usage/start/)
+ * [How to install Ubertooth](Build-Guide)
  * [[FAQ]]
  * [[Capturing BLE in Wireshark]]
+
+Old guides:
+
+* [Getting Started](http://ubertooth.sourceforge.net/usage/start/)
 
 ***
 
