@@ -7,7 +7,7 @@ There are some prerequisites that need to be installed before building libbtbb a
 
 Debian / Ubuntu
 ```
-sudo apt-get install cmake libusb-1.0-0-dev make gcc g++ libbluetooth-dev pkg-config
+sudo apt-get install cmake libusb-1.0-0-dev make gcc g++ libbluetooth-dev pkg-config libpcap-dev
 ```
 Fedora / Red Hat
 ```
