@@ -83,4 +83,4 @@ make
 sudo make install
 ```
 
-This completes the install of the Ubertooth tools, the next step is to look at the getting started guide. It may also be useful to update the firmware on the Ubertooth.
+This completes the install of the Ubertooth tools, the next step is to look at the getting started guide. It may also be useful to [update the firmware](https://github.com/greatscottgadgets/ubertooth/wiki/Flashing-Firmware) on the Ubertooth.
