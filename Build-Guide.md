@@ -15,10 +15,12 @@ su -c "yum install libusb1-devel make gcc pyusb wget tar libbluetooth-devel"
 ```
 Mac OS X users can use either MacPorts or Homebrew to install the required packages:
 ```
-sudo port install libusb wget py-pyusb-devel cmake
+sudo port install libusb wget py-pyusb-devel cmake python27 py27-numpy py27-pyside
 or
 sudo brew install libusb wget cmake
 ```
+
+If using MacPorts and you see this error: ```ImportError: No module named usb.core```, try setting your python version with ```port select --set python python27```
 
 PyUSB 1.0 is not yet available from the Debian, Ubuntu or Homebrew repositories, if you don't already have it installed you will need to fetch and build it as follows:
 ```
