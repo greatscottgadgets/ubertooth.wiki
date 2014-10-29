@@ -76,7 +76,7 @@ Wireshark
 ---------
 The Wireshark plugin allows Bluetooth baseband traffic that has been captured using Kismet to be analysed and disected within the Wireshark GUI. It is built separately from the rest of the Ubertooth and libbtbb software.  The directory passed to cmake as ```MAKE_INSTALL_LIBDIR``` varies from system to system, but it should be the location of existing Wireshark plugins, such as ```asn1.so``` and ```ethercat.so```
 ```
-sudo apt-get install wireshark wireshark-dev libwireshark3 libwireshark-dev cmake
+sudo apt-get install wireshark wireshark-dev libwireshark-dev cmake
 cd libbtbb-2014-02-R2/wireshark/plugins/btbb
 mkdir build
 cd build
