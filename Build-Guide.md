@@ -32,9 +32,9 @@ sudo python setup.py install
 
 Next the Bluetooth baseband library (libbtbb) needs to be built for the Ubertooth tools to decode Bluetooth packets:
 ```
-wget https://github.com/greatscottgadgets/libbtbb/archive/2014-02-R2.tar.gz -O libbtbb-2014-02-R2.tar.gz
-tar xf libbtbb-2014-02-R2.tar.gz
-cd libbtbb-2014-02-R2
+wget https://github.com/greatscottgadgets/libbtbb/archive/2014-02-R4.tar.gz -O libbtbb-2014-02-R4.tar.gz
+tar xf libbtbb-2014-02-R4.tar.gz
+cd libbtbb-2014-02-R4
 mkdir build
 cd build
 cmake ..
