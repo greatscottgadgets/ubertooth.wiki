@@ -17,7 +17,7 @@ Mac OS X users can use either MacPorts or Homebrew to install the required packa
 ```
 sudo port install libusb wget py-pyusb-devel cmake python27 py27-numpy py27-pyside
 or
-sudo brew install libusb wget cmake
+brew install libusb wget cmake
 ```
 
 If using MacPorts and you see this error: ```ImportError: No module named usb.core```, try setting your python version with ```port select --set python python27```
