@@ -15,4 +15,4 @@ It **may** be possible to use Ubertooth from within a virtual machine. However, 
 
 #### <a name="flash">Q:</a> How do I flash firmware?
 
-**A.** Refer to the wiki page [[Flashing Firmware]]
+**A.** Refer to the wiki page [[Firmware]]
