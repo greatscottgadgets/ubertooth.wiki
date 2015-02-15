@@ -1,5 +1,5 @@
-How To Flash Firmware
-=====================
+How To Update Firmware
+======================
 
 First, grab the latest firmware from the Ubertooth release page. At the time of this writing, this is [version 2014-02-R1](https://github.com/greatscottgadgets/ubertooth/releases/download/2014-02-R1/ubertooth-one-bin-firmware.dfu).
 
@@ -28,3 +28,10 @@ Firmware revision: 2014-02-R1
 $ ubertooth-util -V
 ubertooth 2014-02-R1 (dominicgs@mercury) Wed Jan 29 23:10:46 GMT 2014
 </pre>
+
+Developing Firmware
+===================
+
+You'll need a toolchain that supports ARM Cortex-M3. The Makefiles in the firmware directory are designed for GCC and a Linux-based toolchain, specifically ```arm-none-eabi-gcc```. It can be downloaded from https://launchpad.net/gcc-arm-embedded, just unpack the archive and add the bin directory to your PATH. If you are using a recent Ubuntu or Debian system it can be installed from their apt repositories as follows: ```apt-get install gcc-arm-none-eabi```. 
+
+Although firmware source and binary images can be found in the release downloads, you will probably want fresh code from git if you are planning to modify the firmware.
