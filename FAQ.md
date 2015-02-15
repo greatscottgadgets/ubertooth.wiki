@@ -1,11 +1,16 @@
 ## General FAQs
 
+* [What is the latest release?](#release)
 * [I run Windows or Mac OS X. What's the best way to use Ubertooth?](#nonlinux)
 * [How do I flash firmware?](#flash)
 
 ***
 
 ###  General
+
+#### <a name="release">Q:</a> What is the latest release?
+
+**A.** The latest release is 2014-02-R2. See the [[Build Guide]] for instructions on how to download and build the software.
 
 #### <a name="nonlinux">Q:</a> I run Windows or Mac OS X. What's the best way to use Ubertooth?
 
