@@ -11,7 +11,7 @@ Old guides:
 ***
 
 Advanced:
- * [[Flashing Firmware]]
+ * [[Firmware]]
  * [[Power Usage]]
 
 Internal:
