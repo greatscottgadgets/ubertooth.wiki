@@ -12,8 +12,8 @@ Old guides:
 ***
 
 Advanced:
+ * [[Hardware]]
  * [[Firmware]]
- * [[Power Usage]]
 
 Internal:
 
