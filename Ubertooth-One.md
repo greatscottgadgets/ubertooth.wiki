@@ -1,30 +1,27 @@
-Ubertooth One
-=============
-
 Ubertooth One is the hardware platform of Project Ubertooth. It supersedes [[Ubertooth Zero]] and is currently the preferred platform.
 
 ![Ubertooth One photo](http://ubertooth.sourceforge.net/images/ubertooth-one.jpeg)
 
 Architecture
 ------------
- * RP-SMA RF connector: connects to test equipment, antenna, or dummy load
- * CC2591 RF front end
- * CC2400 wireless transceiver
- * LPC175x ARM Cortex-M3 microcontroller with Full-Speed USB 2.0
+ * [RP-SMA](http://en.wikipedia.org/wiki/SMA_connector) RF connector: connects to test equipment, antenna, or dummy load
+ * [CC2591](http://focus.ti.com/docs/prod/folders/print/cc2591.html) RF front end
+ * [CC2400](http://focus.ti.com/docs/prod/folders/print/cc2400.html) wireless transceiver
+ * [LPC175x](http://ics.nxp.com/products/lpc1000/lpc17xx/) ARM Cortex-M3 microcontroller with Full-Speed USB 2.0
  * USB A plug: connects to host computer running Kismet or other host code
 
 Features
 --------
  * 2.4 GHz transmit and receive
  * Transmit power and receive sensitivity comparable to a Class 1 Bluetooth device
- * Standard Cortex Debug Connector (10-pin 50-mil JTAG)
+ * Standard [Cortex Debug Connector](http://infocenter.arm.com/help/topic/com.arm.doc.faqs/attached/13634/cortex_debug_connectors.pdf) (10-pin 50-mil JTAG)
  * In-System Programming (ISP) serial connector
  * Expansion connector: intended for inter-Ubertooth communication or other future uses
  * Six indicator LEDs
 
 Design
 ------
-Ubertooth One was designed in KiCad, an open source electronic design automation software package, with surface mount components suitable for reflow.
+Ubertooth One was designed in [KiCad](http://www.kicad-pcb.org), an open source electronic design automation software package, with surface mount components suitable for [reflow](http://www.sparkfun.com/tutorials/59).
 
 ### Pins and LEDs
 ![Ubertooth One diagram](http://ubertooth.sourceforge.net/images/u1_roadmap.png)
