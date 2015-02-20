@@ -41,6 +41,17 @@ LED guide:
 
 The TX, RX, and USR LEDs blink in a distinctive chasing pattern when the bootloader is ready to accept USB DFU commands.
 
+Power Usage
+-----------
+These measurements were taken using Ubertooth One running firmware revision 2014-02-R2. Zero_Chaos took these measurements using a Centech CT-USB-PW, available via [eBay](http://www.ebay.com/itm/Century-JAPAN-USB-Power-Meter-voltage-measuring-instrument-Centech-CT-USB-PW-/151281911884) and [others](http://store.mcetech.com/Merchant2/merchant.mvc?Screen=PROD&Product_Code=CT-USB-PW&Category_Code=USBPERIPH).
+
+| Command                 | Description      | Power draw (amps) |
+| ---                     | ---              | ---               |
+|                         | Idle             | 0.09 A            |
+| `ubertooth-dump`        | Receive          | 0.13 A            |
+| `ubertooth-util -t`     | Transmit         | 0.22 A            |
+| `ubertooth-dfu --write` | Firmware upgrade | 0.10 A            |
+
 Demonstration
 -------------
 Michael Ossmann presented [Project Ubertooth: Building a Better Bluetooth Adapter](http://www.shmoocon.org/schedule#ubertooth) at [ShmooCon](http://www.shmoocon.org/) 2011.
