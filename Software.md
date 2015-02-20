@@ -1,8 +1,8 @@
 Building and Running Ubertooth software
 ---------------------------------------
-For information on how to download, build and install the Ubertooth software and dependencies, see the [[build Guide]].
+For information on how to download, build and install the Ubertooth software and dependencies, see the [[build guide]].
 
-For an introduction on the capabilities of Ubertooth and how to use it, see the [[Getting Started]] page.
+For an introduction on the capabilities of Ubertooth and how to use it, see the [[getting started]] page.
 
 Developing Host Code
 --------------------
