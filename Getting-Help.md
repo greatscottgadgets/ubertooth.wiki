@@ -3,7 +3,9 @@ Asking Questions
 
 If you have questions about using Ubertooth the first places to look are the [[FAQ]] and the [mailing list archive](http://sourceforge.net/p/ubertooth/mailman/ubertooth-general/).
 
-If neither of these places hold the answer to your questions you should ask on the [mailing list](https://lists.sourceforge.net/lists/listinfo/ubertooth-general) or using IRC.  Most of the developers are available in #ubertooth on [chat.freenode.net](http://freenode.net/irc_servers.shtml).
+If neither of these places hold the answer to your questions you should ask on the [mailing list](https://lists.sourceforge.net/lists/listinfo/ubertooth-general).
+
+Many Ubertooth developers and users are available in #ubertooth on [chat.freenode.net](http://freenode.net/irc_servers.shtml).  Please remember that we work across many timezones and you may need to wait some time for a response to your question.
 
 
 Software Bugs
