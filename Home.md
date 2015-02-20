@@ -12,7 +12,7 @@ Old guides:
 ***
 
 Advanced:
- * [[Hardware]]
+ * [[Ubertooth One]]
  * [[Firmware]]
 
 Internal:
