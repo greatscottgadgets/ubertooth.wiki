@@ -4,6 +4,7 @@ Welcome to the Ubertooth wiki!
  * [[Getting Help]]
  * [[FAQ]]
  * [[Capturing BLE in Wireshark]]
+ * [[Ubertooth One]]
 
 Old guides:
 
@@ -12,8 +13,8 @@ Old guides:
 ***
 
 Advanced:
- * [[Ubertooth One]]
  * [[Firmware]]
+ * [[Assembling Hardware]]
 
 Internal:
 
