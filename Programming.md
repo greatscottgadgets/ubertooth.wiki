@@ -43,7 +43,7 @@ Connect the CTS pin to the RTS pin (pin 3) on the FT232RL using fine gauge wire 
 
 Using ISP
 ---------
-![Pogoprog placement](http://ubertooth.sourceforge.net/images/pogoprog-placement.jpeg)
+![Pogoprog placement](https://github.com/greatscottgadgets/ubertooth/wiki/images/pogoprog-placement.jpeg)
 
 Warning: Code loaded via ISP will blow away the bootloader. It is generally recommended to use this method only for installing the bootloader itself.
 
