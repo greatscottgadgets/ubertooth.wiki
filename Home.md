@@ -8,7 +8,7 @@ Welcome to the Ubertooth wiki!
 
 Old guides:
 
-* [Getting Started](http://ubertooth.sourceforge.net/usage/start/)
+* [[Getting Started]]
 
 ***
 
