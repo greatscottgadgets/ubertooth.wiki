@@ -1,12 +1,13 @@
 How To Update Firmware
 ======================
 
-First, grab the latest firmware from the Ubertooth release page. At the time of this writing, this is [version 2014-02-R1](https://github.com/greatscottgadgets/ubertooth/releases/download/2014-02-R1/ubertooth-one-bin-firmware.dfu).
+First, grab the [latest Ubertooth release](https://github.com/greatscottgadgets/ubertooth/releases/latest).
+Then, extract the archive and change into directory `ubertooth-one-firmware-bin`.
 
 You may then run the `ubertooth-dfu` command like so:
 
 <pre>
-$ ubertooth-dfu --write ubertooth-one-bin-firmware.dfu 
+$ ubertooth-dfu --write bluetooth_rxtx.dfu 
 Checking firmware signature
 No DFU devices found - attempting to find Ubertooth devices
 
