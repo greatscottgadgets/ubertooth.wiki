@@ -7,7 +7,7 @@ Then, extract the archive and change into directory `ubertooth-one-firmware-bin`
 You may then run the `ubertooth-dfu` command like so:
 
 <pre>
-$ ubertooth-dfu --write bluetooth_rxtx.dfu 
+$ ubertooth-dfu -u bluetooth_rxtx.dfu 
 Checking firmware signature
 No DFU devices found - attempting to find Ubertooth devices
 
