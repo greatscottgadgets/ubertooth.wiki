@@ -47,9 +47,9 @@ Ubertooth tools
 ---------------
 The Ubertooth repository contains host code for sniffing Bluetooth packets, configuring the Ubertooth and updating firmware. All three are built and installed by default using the following method:
 ```
-wget https://github.com/greatscottgadgets/ubertooth/archive/2014-02-R2.tar.gz -O ubertooth-2014-02-R2.tar.gz
-tar xf ubertooth-2014-02-R2.tar.gz
-cd ubertooth-2014-02-R2/host
+wget https://github.com/greatscottgadgets/ubertooth/releases/download/2014-04-R1/ubertooth-2014-04-R1.tar.xz -O ubertooth-2014-04-R1.tar.xz
+tar xf ubertooth-2014-04-R1.tar.xz
+cd ubertooth-2014-04-R1/host
 mkdir build
 cd build
 cmake ..
@@ -66,7 +66,7 @@ sudo apt-get install libpcap0.8-dev libcap-dev pkg-config build-essential libnl-
 wget https://kismetwireless.net/code/kismet-2013-03-R1b.tar.xz
 tar xf kismet-2013-03-R1b.tar.xz
 cd kismet-2013-03-R1b
-ln -s ../ubertooth-2014-02-R2/host/kismet/plugin-ubertooth .
+ln -s ../ubertooth-2014-04-R1/host/kismet/plugin-ubertooth .
 ./configure
 make && make plugins
 sudo make suidinstall
