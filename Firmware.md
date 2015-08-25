@@ -7,7 +7,7 @@ Then, extract the archive and change into directory `ubertooth-one-firmware-bin`
 You may then run the `ubertooth-dfu` command like so:
 
 <pre>
-$ ubertooth-dfu -u bluetooth_rxtx.dfu 
+$ ubertooth-dfu -r -d bluetooth_rxtx.dfu 
 Checking firmware signature
 No DFU devices found - attempting to find Ubertooth devices
 
@@ -17,6 +17,9 @@ Select a device to flash (default:1, exit:0):
 </pre>
 
 Press enter, and the device will automatically enter DFU mode and flash the firmware. When done, you can return it into regular operation mode by unplugging and replugging it, or running `ubertooth-dfu --detach`.
+
+If you run into an error such as "libUSB Error: Command Error:  (-1)" or the Ubertooth's 4 LEDs next to each other perform a distinctive chasing pattern, run:
+$ make clean all && make && ubertooth-dfu -r -d bluetooth_rxtx.dfu
 
 What Version Am I Running?
 --------------------------
