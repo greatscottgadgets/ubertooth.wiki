@@ -17,6 +17,6 @@ In the Wireshark window you should see packets scrolling by.
 
 Useful filters:
 
-    btle.type == 0x05 || (btle.data && btle.length > 0) 
+    btle.data_header.length > 0 || btle.advertising_header.pdu_type == 0x05
 
 Connection requests and non-zero data packets.
