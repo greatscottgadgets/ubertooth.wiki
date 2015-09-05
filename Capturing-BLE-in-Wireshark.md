@@ -20,3 +20,13 @@ Useful filters:
     btle.data_header.length > 0 || btle.advertising_header.pdu_type == 0x05
 
 Connection requests and non-zero data packets.
+
+Note: If you get [User encapsulation not handled: DLT=147, check your Preferences->Protocols->DLT_USER](issue #61) the steps you want are:
+
+1. Click Edit -> Preferences
+2. Click Protocols -> DLT_USER
+3. Click Edit (Encapsulations Table)
+4. Click New
+5. In Payload Protocol enter: btle
+6. Click Ok
+7. Click Ok
