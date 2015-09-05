@@ -1,4 +1,4 @@
-Release 2015-09-R1
+Release 2015-09-R2
 ==================
 
 Prerequisites
@@ -23,9 +23,9 @@ brew install libusb wget cmake pkg-config
 
 Next the Bluetooth baseband library (libbtbb) needs to be built for the Ubertooth tools to decode Bluetooth packets:
 ```
-wget https://github.com/greatscottgadgets/libbtbb/archive/2015-09-R1.tar.gz -O libbtbb-2015-09-R1.tar.gz
-tar xf libbtbb-2015-09-R1.tar.gz
-cd libbtbb-2015-09-R1
+wget https://github.com/greatscottgadgets/libbtbb/archive/2015-09-R2.tar.gz -O libbtbb-2015-09-R2.tar.gz
+tar xf libbtbb-2015-09-R2.tar.gz
+cd libbtbb-2015-09-R2
 mkdir build
 cd build
 cmake ..
@@ -37,9 +37,9 @@ Ubertooth tools
 ---------------
 The Ubertooth repository contains host code for sniffing Bluetooth packets, configuring the Ubertooth and updating firmware. All three are built and installed by default using the following method:
 ```
-wget https://github.com/greatscottgadgets/ubertooth/releases/download/2015-09-R1/ubertooth-2015-09-R1.tar.xz -O ubertooth-2015-09-R1.tar.xz
-tar xf ubertooth-2015-09-R1.tar.xz
-cd ubertooth-2015-09-R1/host
+wget https://github.com/greatscottgadgets/ubertooth/releases/download/2015-09-R2/ubertooth-2015-09-R2.tar.xz -O ubertooth-2015-09-R2.tar.xz
+tar xf ubertooth-2015-09-R2.tar.xz
+cd ubertooth-2015-09-R2/host
 mkdir build
 cd build
 cmake ..
@@ -56,7 +56,7 @@ sudo apt-get install libpcap0.8-dev libcap-dev pkg-config build-essential libnl-
 wget https://kismetwireless.net/code/kismet-2013-03-R1b.tar.xz
 tar xf kismet-2013-03-R1b.tar.xz
 cd kismet-2013-03-R1b
-ln -s ../ubertooth-2015-09-R1/host/kismet/plugin-ubertooth .
+ln -s ../ubertooth-2015-09-R2/host/kismet/plugin-ubertooth .
 ./configure
 make && make plugins
 sudo make suidinstall
@@ -69,7 +69,7 @@ Wireshark
 The Wireshark plugin allows Bluetooth baseband traffic that has been captured using Kismet to be analysed and disected within the Wireshark GUI. It is built separately from the rest of the Ubertooth and libbtbb software.  The directory passed to cmake as ```MAKE_INSTALL_LIBDIR``` varies from system to system, but it should be the location of existing Wireshark plugins, such as ```asn1.so``` and ```ethercat.so```
 ```
 sudo apt-get install wireshark wireshark-dev libwireshark-dev cmake
-cd libbtbb-2015-09-R1/wireshark/plugins/btbb
+cd libbtbb-2015-09-R2/wireshark/plugins/btbb
 mkdir build
 cd build
 cmake -DCMAKE_INSTALL_LIBDIR=/usr/lib/x86_64-linux-gnu/wireshark/libwireshark3/plugins ..
@@ -80,7 +80,7 @@ sudo make install
 Then repeat for the new BT BR/EDR plugin:
 ```
 sudo apt-get install wireshark wireshark-dev libwireshark-dev cmake
-cd libbtbb-2015-09-R1/wireshark/plugins/btbredr
+cd libbtbb-2015-09-R2/wireshark/plugins/btbredr
 mkdir build
 cd build
 cmake -DCMAKE_INSTALL_LIBDIR=/usr/lib/x86_64-linux-gnu/wireshark/libwireshark3/plugins ..
