@@ -18,7 +18,7 @@ Mac OS X users can use either MacPorts or Homebrew to install the required packa
 ```
 sudo port install libusb wget cmake python27 py27-numpy py27-pyside
 or
-brew install libusb wget cmake pkg-config
+brew install libusb wget cmake pkg-config homebrew/dupes/libpcap
 ```
 
 Next the Bluetooth baseband library (libbtbb) needs to be built for the Ubertooth tools to decode Bluetooth packets:
