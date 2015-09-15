@@ -66,7 +66,9 @@ Add "pcapbtbb" to the "logtypes=..." line in kismet.conf
 
 Wireshark
 ---------
-The Wireshark plugin allows Bluetooth baseband traffic that has been captured using Kismet to be analysed and disected within the Wireshark GUI. It is built separately from the rest of the Ubertooth and libbtbb software.  The directory passed to cmake as ```MAKE_INSTALL_LIBDIR``` varies from system to system, but it should be the location of existing Wireshark plugins, such as ```asn1.so``` and ```ethercat.so```
+Wireshark version 1.12 and newer includes the Ubertooth BLE plugin by default. It is also possible to [capture BLE from Ubertooth directly into Wireshark](https://github.com/greatscottgadgets/ubertooth/wiki/Capturing-BLE-in-Wireshark) with a little work.
+
+The Wireshark BTBB and BR/EDR plugins allow Bluetooth baseband traffic that has been captured using Kismet to be analysed and disected within the Wireshark GUI. They are built separately from the rest of the Ubertooth and libbtbb software.  The directory passed to cmake as ```MAKE_INSTALL_LIBDIR``` varies from system to system, but it should be the location of existing Wireshark plugins, such as ```asn1.so``` and ```ethercat.so```
 ```
 sudo apt-get install wireshark wireshark-dev libwireshark-dev cmake
 cd libbtbb-2015-09-R2/wireshark/plugins/btbb
@@ -77,7 +79,7 @@ make
 sudo make install
 ```
 
-Then repeat for the new BT BR/EDR plugin:
+Then repeat for the BT BR/EDR plugin:
 ```
 sudo apt-get install wireshark wireshark-dev libwireshark-dev cmake
 cd libbtbb-2015-09-R2/wireshark/plugins/btbredr
@@ -88,4 +90,4 @@ make
 sudo make install
 ```
 
-This completes the install of the Ubertooth tools, the next step is to look at the getting started guide. It may also be useful to [update the firmware](https://github.com/greatscottgadgets/ubertooth/wiki/Firmware) on the Ubertooth.
+This completes the install of the Ubertooth tools, the next step is to look at the getting started guide. You should always [update the firmware](https://github.com/greatscottgadgets/ubertooth/wiki/Firmware) on the Ubertooth device.
