@@ -12,7 +12,7 @@ pkg-config libpcap-dev python-numpy python-pyside python-qt4
 ```
 **Fedora / Red Hat**
 ```
-su -c "yum install libusb1-devel make gcc wget tar libbluetooth-devel"
+su -c "yum install libusb1-devel make gcc wget tar bluez-libs-devel"
 ```
 **Mac OS X** users can use either MacPorts or Homebrew to install the required packages:
 ```
