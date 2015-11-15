@@ -21,6 +21,8 @@ or
 brew install libusb wget cmake pkg-config homebrew/dupes/libpcap
 ```
 
+libbtbb
+-------
 Next the Bluetooth baseband library (libbtbb) needs to be built for the Ubertooth tools to decode Bluetooth packets:
 ```
 wget https://github.com/greatscottgadgets/libbtbb/archive/2015-10-R1.tar.gz -O libbtbb-2015-10-R1.tar.gz
