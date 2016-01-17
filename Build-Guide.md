@@ -57,22 +57,6 @@ sudo make install
 sudo ldconfig
 ```
 
-Kismet
-------
-The version if kismet provided by Debian/Ubuntu is 2008-05-R1, which is too old to support the Ubertooth plugin. In order to use Ubertooth with Kismet it is necessary to compile Kismet from source:
-```
-sudo apt-get install libpcap0.8-dev libcap-dev pkg-config build-essential libnl-3-dev libncurses-dev libpcre3-dev libpcap-dev libcap-dev libnl-genl-3-dev
-wget https://kismetwireless.net/code/kismet-2013-03-R1b.tar.xz
-tar xf kismet-2013-03-R1b.tar.xz
-cd kismet-2013-03-R1b
-ln -s ../ubertooth-2015-10-R1/host/kismet/plugin-ubertooth .
-./configure
-make && make plugins
-sudo make suidinstall
-sudo make plugins-install
-Add "pcapbtbb" to the "logtypes=..." line in kismet.conf
-```
-
 Wireshark
 ---------
 Wireshark version 1.12 and newer includes the Ubertooth BLE plugin by default. It is also possible to [capture BLE from Ubertooth directly into Wireshark](https://github.com/greatscottgadgets/ubertooth/wiki/Capturing-BLE-in-Wireshark) with a little work.
@@ -99,4 +83,9 @@ make
 sudo make install
 ```
 
-This completes the install of the Ubertooth tools, the next step is to look at the getting started guide. You should always [update the firmware](https://github.com/greatscottgadgets/ubertooth/wiki/Firmware) on the Ubertooth device.
+Third Part Software
+-------------------
+There are a number of pieces of [third party software](https://github.com/greatscottgadgets/ubertooth/wiki/Third-Party-Software) that support the Ubertooth.  Some support Ubertooth out of the box, while others require plugins to be built.
+
+
+This completes the install of the Ubertooth tools, the next step is to look at the getting started guide. You should always [update the firmware](https://github.com/greatscottgadgets/ubertooth/wiki/Firmware) on the Ubertooth device to match the software release version that you are using.
