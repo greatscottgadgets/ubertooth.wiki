@@ -83,9 +83,10 @@ make
 sudo make install
 ```
 
-Third Part Software
+Third Party Software
 -------------------
 There are a number of pieces of [third party software](https://github.com/greatscottgadgets/ubertooth/wiki/Third-Party-Software) that support the Ubertooth.  Some support Ubertooth out of the box, while others require plugins to be built.
 
-
+Firmware
+--------
 This completes the install of the Ubertooth tools, the next step is to look at the getting started guide. You should always [update the firmware](https://github.com/greatscottgadgets/ubertooth/wiki/Firmware) on the Ubertooth device to match the software release version that you are using.
