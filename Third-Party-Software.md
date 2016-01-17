@@ -20,3 +20,7 @@ Support for the Kismet is provided by the Kismet project, but the plugins are pa
 Flying Squirrel
 ---------------
 [Flying Squirrel](http://www.nrl.navy.mil/itd/chacs/5545/flying-squirrel) has built in support for Ubertooth.
+
+Spectools
+---------
+[Spectools](https://www.kismetwireless.net/spectools) is a very useful 2.4GHz spectrum monitor, showing multiple views of spectrum usage. Spectools supports Ubertooth if built from git.
