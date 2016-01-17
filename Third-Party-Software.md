@@ -1,3 +1,5 @@
+The following are third party applications that support Ubertooth One, either natively or with plugins. Unless otherwise stated, the Ubertooth project does not provide support these applications.
+
 Kismet
 ------
 The version if kismet provided by Debian/Ubuntu is 2008-05-R1, which is too old to support the Ubertooth plugin. In order to use Ubertooth with Kismet it is necessary to compile Kismet from source.  First make sure that you have completed the instruction in the [build guide](https://github.com/greatscottgadgets/ubertooth/wiki/Build-Guide) and then use the following instruction to build Kismet:
@@ -13,4 +15,8 @@ sudo make suidinstall
 sudo make plugins-install
 Add "pcapbtbb" to the "logtypes=..." line in kismet.conf
 ```
+Support for the Kismet is provided by the Kismet project, but the plugins are part of the Ubertooth software releases. For queries about the Ubertooth plugins please see the [getting help](https://github.com/greatscottgadgets/ubertooth/wiki/Getting-Help) page.
 
+Flying Squirrel
+---------------
+[Flying Squirrel](http://www.nrl.navy.mil/itd/chacs/5545/flying-squirrel) has built in support for Ubertooth.
