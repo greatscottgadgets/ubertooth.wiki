@@ -27,6 +27,7 @@ Note: If you get [User encapsulation not handled: DLT=147, check your Preference
 2. Click Protocols -> DLT_USER
 3. Click Edit (Encapsulations Table)
 4. Click New
-5. In Payload Protocol enter: btle
-6. Click Ok
-7. Click Ok
+5. Under DLT, select "User 0 (DLT=147)" (adjust this selection as appropriate if the error message showed a different DLT number than 147)
+6. Under Payload Protocol, enter: btle
+7. Click OK
+8. Click OK
