@@ -21,7 +21,7 @@ Useful filters:
 
 Connection requests and non-zero data packets.
 
-Note: If you get [User encapsulation not handled: DLT=147, check your Preferences->Protocols->DLT_USER](issues/61) the steps you want are:
+Note: If you get [User encapsulation not handled: DLT=147, check your Preferences->Protocols->DLT_USER](../issues/61) the steps you want are:
 
 1. Click Edit -> Preferences
 2. Click Protocols -> DLT_USER
