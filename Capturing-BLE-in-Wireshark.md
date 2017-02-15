@@ -1,9 +1,5 @@
 You can capture BLE in Wireshark with standard Wireshark builds. This guide assumes Linux.
 
-Wireshark has two versions out there: a "legacy" version and a newer version.  Wireshark must be started differently for BLE packet capture depending on which version you have.
-
-Setup for "legacy" Wireshark:
-
 1. Run the command: `mkfifo /tmp/pipe`
 2. Open Wireshark
 3. Click Capture -> Options
@@ -13,18 +9,13 @@ Setup for "legacy" Wireshark:
 7. Click Save, then click Close
 8. Click "Start"
 
-Setup for newer versions of Wireshark (Ubuntu Linux):
-
-1. Run the command: `mkfifo /tmp/pipe`
-2. Start Wireshark with the command: `sudo wireshark -k -i /tmp/pipe`
-
-For both versions of Wireshark, run ubertooth-btle in a terminal window:
+In a terminal, run ubertooth-btle:
 
     ubertooth-btle -f -c /tmp/pipe
 
 In the Wireshark window you should see packets scrolling by.
 
-Useful filters for all Wireshark versions:
+Useful filters:
 
     btle.data_header.length > 0 || btle.advertising_header.pdu_type == 0x05
 
