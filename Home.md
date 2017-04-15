@@ -1,6 +1,6 @@
 Welcome to the Ubertooth wiki!
 
- * [How to install Ubertooth](Release-2017-03-R2)
+ * [How to install Ubertooth](Build-Guide)
  * [[Getting Help]]
  * [[FAQ]]
  * [[Capturing BLE in Wireshark]]
