@@ -1,4 +1,4 @@
-Release 2015-10-R1
+Release 2017-03-R2
 ==================
 
 Prerequisites
@@ -25,9 +25,9 @@ libbtbb
 -------
 Next the Bluetooth baseband library (libbtbb) needs to be built for the Ubertooth tools to decode Bluetooth packets:
 ```
-wget https://github.com/greatscottgadgets/libbtbb/archive/2015-10-R1.tar.gz -O libbtbb-2015-10-R1.tar.gz
-tar xf libbtbb-2015-10-R1.tar.gz
-cd libbtbb-2015-10-R1
+wget https://github.com/greatscottgadgets/libbtbb/archive/2017-03-R2.tar.gz -O libbtbb-2017-03-R2.tar.gz
+tar xf libbtbb-2017-03-R2.tar.gz
+cd libbtbb-2017-03-R2
 mkdir build
 cd build
 cmake ..
@@ -43,9 +43,9 @@ Ubertooth tools
 ---------------
 The Ubertooth repository contains host code for sniffing Bluetooth packets, configuring the Ubertooth and updating firmware. All three are built and installed by default using the following method:
 ```
-wget https://github.com/greatscottgadgets/ubertooth/releases/download/2015-10-R1/ubertooth-2015-10-R1.tar.xz -O ubertooth-2015-10-R1.tar.xz
-tar xf ubertooth-2015-10-R1.tar.xz
-cd ubertooth-2015-10-R1/host
+wget https://github.com/greatscottgadgets/ubertooth/releases/download/2015-10-R1/ubertooth-2017-03-R2.tar.xz -O ubertooth-2017-03-R2.tar.xz
+tar xf ubertooth-2017-03-R2.tar.xz
+cd ubertooth-2017-03-R2/host
 mkdir build
 cd build
 cmake ..
