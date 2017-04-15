@@ -1,4 +1,4 @@
-Release 2017-03-R2 (for Release 2015-10-R1 see (Release 2015-10-R1))
+Release 2017-03-R2 [(for Release 2015-10-R1 see here)](Release 2015-10-R1)
 ==================
 
 Prerequisites
