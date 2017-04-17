@@ -44,7 +44,7 @@ Ubertooth tools
 ---------------
 The Ubertooth repository contains host code for sniffing Bluetooth packets, configuring the Ubertooth and updating firmware. All three are built and installed by default using the following method:
 ```
-wget https://github.com/greatscottgadgets/ubertooth/releases/download/2015-10-R1/ubertooth-2017-03-R2.tar.xz -O ubertooth-2017-03-R2.tar.xz
+wget https://github.com/greatscottgadgets/ubertooth/releases/download/2017-03-R2/ubertooth-2017-03-R2.tar.xz -O ubertooth-2017-03-R2.tar.xz
 tar xf ubertooth-2017-03-R2.tar.xz
 cd ubertooth-2017-03-R2/host
 mkdir build
