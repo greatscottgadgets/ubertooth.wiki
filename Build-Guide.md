@@ -65,7 +65,7 @@ Wireshark version 1.12 and newer includes the Ubertooth BLE plugin by default. I
 The Wireshark BTBB and BR/EDR plugins allow Bluetooth baseband traffic that has been captured using Kismet to be analysed and disected within the Wireshark GUI. They are built separately from the rest of the Ubertooth and libbtbb software.  The directory passed to cmake as ```MAKE_INSTALL_LIBDIR``` varies from system to system, but it should be the location of existing Wireshark plugins, such as ```asn1.so``` and ```ethercat.so```
 ```
 sudo apt-get install wireshark wireshark-dev libwireshark-dev cmake
-cd libbtbb-2015-10-R1/wireshark/plugins/btbb
+cd libbtbb-2017-03-R2/wireshark/plugins/btbb
 mkdir build
 cd build
 cmake -DCMAKE_INSTALL_LIBDIR=/usr/lib/x86_64-linux-gnu/wireshark/libwireshark3/plugins ..
@@ -76,7 +76,7 @@ sudo make install
 Then repeat for the BT BR/EDR plugin:
 ```
 sudo apt-get install wireshark wireshark-dev libwireshark-dev cmake
-cd libbtbb-2015-10-R1/wireshark/plugins/btbredr
+cd libbtbb-2017-03-R2/wireshark/plugins/btbredr
 mkdir build
 cd build
 cmake -DCMAKE_INSTALL_LIBDIR=/usr/lib/x86_64-linux-gnu/wireshark/libwireshark3/plugins ..
