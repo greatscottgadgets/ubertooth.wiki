@@ -5,9 +5,9 @@ Ubertooth One is the hardware platform of Project Ubertooth. It supersedes [[Ube
 Architecture
 ------------
  * [RP-SMA](http://en.wikipedia.org/wiki/SMA_connector) RF connector: connects to test equipment, antenna, or dummy load
- * [CC2591](http://focus.ti.com/docs/prod/folders/print/cc2591.html) RF front end
- * [CC2400](http://focus.ti.com/docs/prod/folders/print/cc2400.html) wireless transceiver
- * [LPC175x](http://ics.nxp.com/products/lpc1000/lpc17xx/) ARM Cortex-M3 microcontroller with Full-Speed USB 2.0
+ * [CC2591](http://www.ti.com/product/cc2591) RF front end
+ * [CC2400](http://www.ti.com/product/cc2400) wireless transceiver
+ * [LPC175x](http://www.nxp.com/products/microcontrollers-and-processors/arm-processors/lpc-cortex-m-mcus/lpc1700-cortex-m3:MC_1403790745385) ARM Cortex-M3 microcontroller with Full-Speed USB 2.0
  * USB A plug: connects to host computer running Kismet or other host code
 
 Features
