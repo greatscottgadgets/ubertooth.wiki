@@ -19,7 +19,7 @@ su -c "yum install libusb1-devel make gcc wget tar bluez-libs-devel"
 ```
 sudo port install libusb wget cmake python27 py27-numpy py27-pyside
 or
-brew install libusb wget cmake pkg-config homebrew/dupes/libpcap
+brew install libusb wget cmake pkg-config libpcap
 ```
 
 libbtbb
