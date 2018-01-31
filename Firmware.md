@@ -15,7 +15,7 @@ No DFU devices found - attempting to find Ubertooth devices
 Select a device to flash (default:1, exit:0):
 ```
 
-Press enter, and the device will automatically enter DFU mode and flash the firmware. When done, you can return it into regular operation mode by unplugging and replugging it, or running `ubertooth-dfu --detach`.
+Press enter, and the device will automatically enter DFU mode and flash the firmware. When done, you can return it into regular operation mode by unplugging and replugging it.
 
 **Troubleshooting:**
 
@@ -27,13 +27,13 @@ make clean all && make && ubertooth-dfu -r -d bluetooth_rxtx.dfu
 What Version Am I Running?
 --------------------------
 
-In non-DFU mode, you can obtain firmware information with `ubertooth-util -v`. The latest release (2014-02-R1) will appear like this:
+In non-DFU mode, you can obtain firmware information with `ubertooth-util -v`. The latest release (2017-03-R2) will appear like this:
 
 <pre>
 $ ubertooth-util -v
-Firmware revision: 2014-02-R1
+Firmware revision: 2017-03-R2
 $ ubertooth-util -V
-ubertooth 2014-02-R1 (dominicgs@mercury) Wed Jan 29 23:10:46 GMT 2014
+ubertooth 2017-03-R2 (dominicgs@hydrogen) Mon Mar 13 16:09:02 MDT 2017
 </pre>
 
 Developing Firmware
