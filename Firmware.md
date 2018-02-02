@@ -19,9 +19,10 @@ Press enter, and the device will automatically enter DFU mode and flash the firm
 
 **Troubleshooting:**
 
-If you run into an error such as "libUSB Error: Command Error:  (-1)" or the Ubertooth's 4 LEDs next to each other perform a distinctive chasing pattern, run:
+If you run into an error such as "libUSB Error: Command Error:  (-1)" or the Ubertooth's 4 LEDs next to each other perform a distinctive chasing pattern, after extracting the archive of the latest Ubertooth release, change into the `firmware` directory. Then, run:
 <pre>
-make clean all && make && ubertooth-dfu -r -d bluetooth_rxtx.dfu
+make clean all && make
+ubertooth-dfu -r -d bluetooth_rxtx/bluetooth_rxtx.dfu
 </pre>
 
 What Version Am I Running?
