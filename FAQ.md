@@ -33,11 +33,11 @@ aware of when attempting this.
  * The Ubertooth uses USB2.0, which requires the
 <a href="https://www.virtualbox.org/wiki/Downloads">VirtualBox extension pack</a>
 to be downloaded and installed.
- * The Ubertooth also uses differnet vendor and
-product identifiers when in normal operation and firmware upload mode, rules for
+ * The Ubertooth also uses different vendor and
+product identifiers when in normal operation and firmware upload mode, so rules for
 both of these will need to be added to the virtual machine for full operation.
 
-Other virtual machine environments may differ and therefore present differnet
+Other virtual machine environments may differ and therefore present different
 issues.  If you successfully use the Ubertooth with a different virtualisation
 system, please let us know so that we can help future users.
 
