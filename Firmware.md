@@ -7,15 +7,16 @@ Then, extract the archive and change into directory `ubertooth-one-firmware-bin`
 You may then run the `ubertooth-dfu` command like so:
 ```
 $ ubertooth-dfu -d bluetooth_rxtx.dfu -r
+Switching to DFU mode...
 Checking firmware signature
-No DFU devices found - attempting to find Ubertooth devices
-
-1) Found 'Ubertooth One' with address 0x1d50 0x6002
-
-Select a device to flash (default:1, exit:0):
+........................................
+........................................
+................
 ```
+The device will automatically enter DFU mode and flash the firmware.
 
-Press enter, and the device will automatically enter DFU mode and flash the firmware. When done, you can return it into regular operation mode by unplugging and replugging it.
+If you see `control message unsupported` at the end, this means that resetting the device failed.  You can handle this by running `ubertooth-util -r` or just unplugging the USB cable from the Ubertooth and reconnecting it.
+
 
 **Troubleshooting:**
 
