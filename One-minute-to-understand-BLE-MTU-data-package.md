@@ -1,5 +1,5 @@
 1.Profile
-  * MTU: ATT Maximum Transmission Unit (MTU) is the maximum length of an ATT packet. The ATT MTU is defined by the L2CAP and can be 
+  * As described in https://punchthrough.com/blog/posts/maximizing-ble-throughput-part-2-use-larger-att-mtu ... MTU: ATT Maximum Transmission Unit (MTU) is the maximum length of an ATT packet. The ATT MTU is defined by the L2CAP and can be 
 anywhere between 23 and infinity. The implementation of the Bluetooth stack is the key factor of determining the ATT MTU on both client and peripheral.
      A generic ATT packet has the following structure:
 
