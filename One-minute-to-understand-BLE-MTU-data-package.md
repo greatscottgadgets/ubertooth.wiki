@@ -10,7 +10,7 @@ anywhere between 23 and infinity. The implementation of the Bluetooth stack is t
 
 
 
-![](http://www.viewtool.com/forum_bak(20171017)/attachments/month_1709/170918002748097b531234be3d.png)
+![](https://d1jgamv0g6apy1.cloudfront.net/system/images/W1siZiIsIjIwMTYvMTIvMDIvMjEvMjYvNTIvNjc1L3Rocm91Z2hwdXQgcGFydCAyIGdyYXBoaWMtMDYucG5nIl1d/throughput%20part%202%20graphic-06.png?sha=33c7fa31a109e708)
 
     MTU exchange happens after master and slave device build up connection, refer: "One minute to understand BLE connection data package"
 
