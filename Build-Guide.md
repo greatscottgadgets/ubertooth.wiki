@@ -22,9 +22,9 @@ or
 brew install libusb wget cmake pkg-config libpcap
 ```
 
-**FreeBSD** users can install the library directly from the ports and package system:
+**FreeBSD** users can install the host tools and library directly from the ports and package system:
 ```
-sudo pkg install libbtbb
+sudo pkg install ubertooth
 ```
 
 libbtbb
