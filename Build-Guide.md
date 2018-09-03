@@ -22,6 +22,11 @@ or
 brew install libusb wget cmake pkg-config libpcap
 ```
 
+**FreeBSD** users can install the library directly from the ports and package system:
+```
+sudo pkg install libbtbb
+```
+
 libbtbb
 -------
 Next the Bluetooth baseband library (libbtbb) needs to be built for the Ubertooth tools to decode Bluetooth packets:
