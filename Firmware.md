@@ -26,6 +26,20 @@ make clean all && make
 ubertooth-dfu -r -d bluetooth_rxtx/bluetooth_rxtx.dfu
 </pre>
 
+Some people have reported that their brand new Ubertooth Ones have no firmware. When connecting their Ubertooth One, only one led lights up and the device doesn't show up when issuing $ lsusb
+Solution:
+You can force the Ubertooth One into DFU mode by connecting these pins https://pbs.twimg.com/profile_banners/19587312/1354079866/1500x500  and should see 
+<pre>
+[ 1323.391369] usb 1-10: new full-speed USB device number 7 using xhci_hcd
+[ 1323.541063] usb 1-10: New USB device found, idVendor=1d50, idProduct=6002, bcdDevice= 1.05
+[ 1323.541069] usb 1-10: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[ 1323.541073] usb 1-10: Product: Ubertooth One
+[ 1323.541077] usb 1-10: Manufacturer: Great Scott Gadgets
+[ 1323.541080] usb 1-10: SerialNumber: 07b00004c81435ae82624953861e00f5
+[ 1341.978766] usb 1-10: USB disconnect, device number 7
+</pre>
+The device will only stay in dfu mode for a few seconds, so you have to quickly issue the ubertooth-dfu command to flash.
+
 What Version Am I Running?
 --------------------------
 
