@@ -20,6 +20,7 @@ Support for the Kismet is provided by the Kismet project, but the plugins are pa
 Flying Squirrel
 ---------------
 [Flying Squirrel](http://www.nrl.navy.mil/itd/chacs/5545/flying-squirrel) has built in support for Ubertooth.
+Unfortunately Flying Squirrel is not available to the general public. "Flying Squirrel is only available to DOD and federal agencies." this was the reply when one tried to request the download to fsadmin@nrl.navy.mil . 
 
 Spectools
 ---------
