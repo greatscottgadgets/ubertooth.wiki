@@ -1,6 +1,6 @@
-Release 2017-03-R2
-==================
-[for Release 2015-10-R1 see here](Release-2015-10-R1)
+Release 2018-08-R1: the DEFCON release
+======================================
+[for Release 2017-03-R2 see here](Release-2017-03-R2)
 
 Prerequisites
 -------------
@@ -17,9 +17,9 @@ su -c "yum install libusb1-devel make gcc wget tar bluez-libs-devel"
 ```
 **Mac OS X** users can use either MacPorts or Homebrew to install the required packages:
 ```
-sudo port install libusb wget cmake python27 py27-numpy py27-pyside
-or
 brew install libusb wget cmake pkg-config libpcap
+or
+sudo port install libusb wget cmake python27 py27-numpy py27-pyside
 ```
 
 **FreeBSD** users can install the host tools and library directly from the ports and package system:
@@ -31,9 +31,9 @@ libbtbb
 -------
 Next the Bluetooth baseband library (libbtbb) needs to be built for the Ubertooth tools to decode Bluetooth packets:
 ```
-wget https://github.com/greatscottgadgets/libbtbb/archive/2017-03-R2.tar.gz -O libbtbb-2017-03-R2.tar.gz
-tar xf libbtbb-2017-03-R2.tar.gz
-cd libbtbb-2017-03-R2
+wget https://github.com/greatscottgadgets/libbtbb/archive/2018-08-R1.tar.gz -O libbtbb-2018-08-R1.tar.gz
+tar -xf libbtbb-2018-08-R1.tar.gz
+cd libbtbb-2018-08-R1
 mkdir build
 cd build
 cmake ..
@@ -49,9 +49,9 @@ Ubertooth tools
 ---------------
 The Ubertooth repository contains host code for sniffing Bluetooth packets, configuring the Ubertooth and updating firmware. All three are built and installed by default using the following method:
 ```
-wget https://github.com/greatscottgadgets/ubertooth/releases/download/2017-03-R2/ubertooth-2017-03-R2.tar.xz -O ubertooth-2017-03-R2.tar.xz
-tar xf ubertooth-2017-03-R2.tar.xz
-cd ubertooth-2017-03-R2/host
+wget https://github.com/greatscottgadgets/ubertooth/releases/download/2018-08-R1/ubertooth-2018-08-R1.tar.xz
+tar xf ubertooth-2018-08-R1.tar.xz
+cd ubertooth-2018-08-R1/host
 mkdir build
 cd build
 cmake ..
@@ -67,10 +67,13 @@ Wireshark
 ---------
 Wireshark version 1.12 and newer includes the Ubertooth BLE plugin by default. It is also possible to [capture BLE from Ubertooth directly into Wireshark](https://github.com/greatscottgadgets/ubertooth/wiki/Capturing-BLE-in-Wireshark) with a little work.
 
-The Wireshark BTBB and BR/EDR plugins allow Bluetooth baseband traffic that has been captured using Kismet to be analysed and disected within the Wireshark GUI. They are built separately from the rest of the Ubertooth and libbtbb software.  The directory passed to cmake as ```MAKE_INSTALL_LIBDIR``` varies from system to system, but it should be the location of existing Wireshark plugins, such as ```asn1.so``` and ```ethercat.so```
+The Wireshark BTBB and BR/EDR plugins allow Bluetooth baseband traffic that has been captured using Kismet to be analysed and disected within the Wireshark GUI. They are built separately from the rest of the Ubertooth and libbtbb software. 
+
+The directory passed to cmake as ```MAKE_INSTALL_LIBDIR``` varies from system to system, but it should be the location of existing Wireshark plugins, such as ```asn1.so``` and ```ethercat.so```. On macOS this is likely ```/Applications/Wireshark.app/Contents/PlugIns/wireshark/```.
+
 ```
 sudo apt-get install wireshark wireshark-dev libwireshark-dev cmake
-cd libbtbb-2017-03-R2/wireshark/plugins/btbb
+cd libbtbb-2018-08-R1/wireshark/plugins/btbb
 mkdir build
 cd build
 cmake -DCMAKE_INSTALL_LIBDIR=/usr/lib/x86_64-linux-gnu/wireshark/libwireshark3/plugins ..
@@ -81,7 +84,7 @@ sudo make install
 Then repeat for the BT BR/EDR plugin:
 ```
 sudo apt-get install wireshark wireshark-dev libwireshark-dev cmake
-cd libbtbb-2017-03-R2/wireshark/plugins/btbredr
+cd libbtbb-2018-08-R1/wireshark/plugins/btbredr
 mkdir build
 cd build
 cmake -DCMAKE_INSTALL_LIBDIR=/usr/lib/x86_64-linux-gnu/wireshark/libwireshark3/plugins ..
