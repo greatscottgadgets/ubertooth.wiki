@@ -13,7 +13,7 @@
 
 #### <a name="release">Q:</a> What is the latest release?
 
-**A.** The latest release is 2017-03-R2. See the [[Build Guide]] for instructions on how to download and build the software.
+**A.** The latest release is 2018-08-R1: the DEFCON release, but you should check [this repo's releases](https://github.com/greatscottgadgets/ubertooth/releases) for the most up to date information. See the [[Build Guide]] for instructions on how to download and build the software.
 
 #### <a name="nonlinux">Q:</a> I run Windows or Mac OS X. What's the best way to use Ubertooth?
 
