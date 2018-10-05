@@ -47,9 +47,9 @@ In non-DFU mode, you can obtain firmware information with `ubertooth-util -v`. T
 
 <pre>
 $ ubertooth-util -v
-Firmware revision: 2017-03-R2
+Firmware version: 2018-08-R1 (API:1.05)
 $ ubertooth-util -V
-ubertooth 2017-03-R2 (dominicgs@hydrogen) Mon Mar 13 16:09:02 MDT 2017
+ubertooth 2018-08-R1 (mikeryan@steel) Tue Aug  7 15:33:06 PDT 2018
 </pre>
 
 Developing Firmware
