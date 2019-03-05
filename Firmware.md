@@ -43,13 +43,13 @@ The device will only stay in dfu mode for a few seconds, so you have to quickly 
 What Version Am I Running?
 --------------------------
 
-In non-DFU mode, you can obtain firmware information with `ubertooth-util -v`. The latest release (2017-03-R2) will appear like this:
+In non-DFU mode, you can obtain firmware information with `ubertooth-util -v`. Note that the version shown should match the one you just installed:
 
 <pre>
 $ ubertooth-util -v
-Firmware version: 2018-08-R1 (API:1.05)
+Firmware version: 2018-12-R1 (API:1.05)
 $ ubertooth-util -V
-ubertooth 2018-08-R1 (mikeryan@steel) Tue Aug  7 15:33:06 PDT 2018
+ubertooth 2018-12-R1 (mikeryan@steel) Tue Aug  7 15:33:06 PDT 2018
 </pre>
 
 Developing Firmware
