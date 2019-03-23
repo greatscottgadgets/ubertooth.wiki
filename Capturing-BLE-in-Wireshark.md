@@ -9,7 +9,7 @@ You can capture BLE in Wireshark with standard Wireshark builds. This guide assu
 7. Click Save, then click Close
 8. Click "Start"
 
-In a terminal, run ubertooth-btle:
+In a terminal, run `ubertooth-btle`:
 
     ubertooth-btle -f -c /tmp/pipe
 
@@ -31,6 +31,14 @@ Note: If you get [User encapsulation not handled: DLT=147, check your Preference
 6. Under Payload Protocol, enter: btle
 7. Click OK
 8. Click OK
+
+## Sniffing connection data
+
+With recent Ubertooth firmware, only advertisements are captured by default. Once you have identified the device address of the target device you would like to sniff, run:
+
+    ubertooth-btle -t aa:bb:cc:dd:ee:ff
+
+The Ubertooth will follow connections involving this target until `-t none` is passed or the device is reset.
 
 ## Capturing from a remote host
 
