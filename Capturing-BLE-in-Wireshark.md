@@ -31,3 +31,11 @@ Note: If you get [User encapsulation not handled: DLT=147, check your Preference
 6. Under Payload Protocol, enter: btle
 7. Click OK
 8. Click OK
+
+## Using sshdump
+
+You can use [`sshdump`](https://www.wireshark.org/docs/man-pages/sshdump.html) to remotely capture packets from a Ubertooth attached to another host or virtual machine. In the Wireshark UI, this may show up as an interface named "SSH remote capture: `sshdump`" which needs to be configured first with the following "remote capture command":
+
+    unlink /tmp/btlepipe; mkfifo /tmp/btlepipe; ubertooth-btle -f -c /tmp/btlepipe &>/dev/null & cat /tmp/btlepipe
+
+The "remote interface" option is ignored and can be set to any value.
