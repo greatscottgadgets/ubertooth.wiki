@@ -32,7 +32,7 @@ Note: If you get [User encapsulation not handled: DLT=147, check your Preference
 7. Click OK
 8. Click OK
 
-## Using sshdump
+## Capturing from a remote host
 
 You can use [`sshdump`](https://www.wireshark.org/docs/man-pages/sshdump.html) to remotely capture packets from a Ubertooth attached to another host or virtual machine. In the Wireshark UI, this may show up as an interface named "SSH remote capture: `sshdump`" which needs to be configured first with the following "remote capture command":
 
