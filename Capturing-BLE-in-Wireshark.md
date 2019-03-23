@@ -40,6 +40,8 @@ With recent Ubertooth firmware, only advertisements are captured by default. Onc
 
 The Ubertooth will follow connections involving this target until `-t none` is passed or the device is reset.
 
+You may need to attempt connecting several times until Ubertooth is able to follow the connection successfully.
+
 ## Capturing from a remote host
 
 You can use [`sshdump`](https://www.wireshark.org/docs/man-pages/sshdump.html) to remotely capture packets from a Ubertooth attached to another host or virtual machine. In the Wireshark UI, this may show up as an interface named "SSH remote capture: `sshdump`" which needs to be configured first with the following "remote capture command":
