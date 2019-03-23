@@ -44,6 +44,6 @@ The Ubertooth will follow connections involving this target until `-t none` is p
 
 You can use [`sshdump`](https://www.wireshark.org/docs/man-pages/sshdump.html) to remotely capture packets from a Ubertooth attached to another host or virtual machine. In the Wireshark UI, this may show up as an interface named "SSH remote capture: `sshdump`" which needs to be configured first with the following "remote capture command":
 
-    unlink /tmp/btlepipe; mkfifo /tmp/btlepipe; ubertooth-btle -f -c /tmp/btlepipe &>/dev/null & cat /tmp/btlepipe
+    killall ubertooth-btle; unlink /tmp/btlepipe; mkfifo /tmp/btlepipe; ubertooth-btle -f -c /tmp/btlepipe &>/dev/null & cat /tmp/btlepipe
 
 The "remote interface" option is ignored and can be set to any value.
