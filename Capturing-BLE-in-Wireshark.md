@@ -15,12 +15,6 @@ In a terminal, run `ubertooth-btle`:
 
 In the Wireshark window you should see packets scrolling by.
 
-Useful filters:
-
-    btle.data_header.length > 0 || btle.advertising_header.pdu_type == 0x05
-
-Connection requests and non-zero data packets.
-
 Note: If you get [User encapsulation not handled: DLT=147, check your Preferences->Protocols->DLT_USER](../issues/61) the steps you want are:
 
 1. Click Edit -> Preferences
@@ -49,3 +43,14 @@ You can use [`sshdump`](https://www.wireshark.org/docs/man-pages/sshdump.html) t
     killall ubertooth-btle; unlink /tmp/btlepipe; mkfifo /tmp/btlepipe; ubertooth-btle -f -c /tmp/btlepipe &>/dev/null & cat /tmp/btlepipe
 
 The "remote interface" option is ignored and can be set to any value.
+
+
+## Useful display filters
+
+Only connection requests and non-zero data packets:
+
+    btle.data_header.length > 0 || btle.advertising_header.pdu_type == 0x05
+
+Only attribute read responses and write requests:
+
+    btatt.opcode == 0x0b || btatt.opcode == 0x12
