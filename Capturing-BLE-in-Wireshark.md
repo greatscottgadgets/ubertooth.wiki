@@ -51,6 +51,6 @@ Only connection requests and non-zero data packets:
 
     btle.data_header.length > 0 || btle.advertising_header.pdu_type == 0x05
 
-Only attribute read responses and write requests:
+Only attribute read responses, write requests, and notifications:
 
-    btatt.opcode == 0x0b || btatt.opcode == 0x12
+    btatt.opcode in { 0x0b 0x12 0x1b }
