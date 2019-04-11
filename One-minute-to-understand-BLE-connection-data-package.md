@@ -1,11 +1,15 @@
-One minute to understand BLE connection data package
+### One minute to understand BLE connection data package
 
 1.Profile
-   During connection procedure of BLE, there are three packages: SCAN_REQ, SCAN_RSP 和 CONNECT_REQ。
-   SCAN_REQ： Scan request, issued by MASTER DEVICE, send to SLAVE DEVICE，sent by the Link Layer in the Scanning State, received by a Link Layer in the Advertising State.
-   SCAN_RSP:  sent by the Link Layer in the Advertising State, received by a Link Layer in the Scanning State, it's another function is as a complement of advertising data, slave device could transfer more advertising data to master device, for example, device name could be inside this package instead of advertising package.
-   CONNECT_REQ：Issued by master device. This PDU is sent by the Link Layer in the Initiating State and received by the Link Layer in the Advertising State。Once slave device received this PDU, the connection will be set immediately and enter connection state (master device and slave device will exchange effective PDU or empty PDU.
-   Detail description see below
+   During connection procedure of BLE, there are three packages: SCAN_REQ, SCAN_RSP and CONNECT_REQ.
+   
+**SCAN_REQ:** Scan request, issued by MASTER DEVICE, send to SLAVE DEVICE，sent by the Link Layer in the Scanning State, received by a Link Layer in the Advertising State.
+   
+**SCAN_RSP:** Sent by the Link Layer in the Advertising State, received by a Link Layer in the Scanning State, it's Sanother function is as a complement of advertising data, slave device could transfer more advertising data to master device, for example, device name could be inside this package instead of advertising package.
+  
+**CONNECT_REQ:** Issued by master device. This PDU is sent by the Link Layer in the Initiating State and received by the Link Layer in the Advertising State. Once slave device received this PDU, the connection will be set immediately and enter connection state (master device and slave device will exchange effective PDU or empty PDU.
+
+Detail description see below.
 
 2.Keywords：Hollong BLE Sniffer，BLE analyzer，BLE data acquiring, BLE Data Analyzer，BLE Capture
 
