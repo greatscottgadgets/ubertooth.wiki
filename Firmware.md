@@ -25,10 +25,8 @@ If you run into an error such as "libUSB Error: Command Error:  (-1)" or the Ube
 make clean all && make
 ubertooth-dfu -r -d bluetooth_rxtx/bluetooth_rxtx.dfu
 </pre>
-
-Some people have reported that their brand new Ubertooth Ones have no firmware. When connecting their Ubertooth One, only one led lights up and the device doesn't show up when issuing $ lsusb
-Solution:
-You can force the Ubertooth One into DFU mode by connecting these pins https://pbs.twimg.com/profile_banners/19587312/1354079866/1500x500  and should see 
+If your Ubertooth Ones has no firmware or broken firmware and doesn't show up when issuing `lsusb`, you can
+force the Ubertooth One into DFU mode by connecting pins 1 and 2 on the EXPAND header (see https://pbs.twimg.com/profile_banners/19587312/1354079866/1500x500) and should see the following appear in dmesg:
 <pre>
 [ 1323.391369] usb 1-10: new full-speed USB device number 7 using xhci_hcd
 [ 1323.541063] usb 1-10: New USB device found, idVendor=1d50, idProduct=6002, bcdDevice= 1.05
