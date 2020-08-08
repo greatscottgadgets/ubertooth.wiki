@@ -31,7 +31,7 @@ Note: If you get [User encapsulation not handled: DLT=147, check your Preference
 
 In a terminal, run `ubertooth-btle`:
 
-    ubertooth-btle -f -c /tmp/pipe
+    ubertooth-btle -f -q /tmp/pipe
 
 3. Open python and run:
 ````
