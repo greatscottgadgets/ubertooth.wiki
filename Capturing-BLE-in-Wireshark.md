@@ -1,4 +1,4 @@
-You can capture BLE in Wireshark with standard Wireshark builds. This guide assumes Linux.
+You can capture BLE in Wireshark with standard Wireshark builds. This guide assumes Linux .
 
 1. Run the command: `mkfifo /tmp/pipe`
 2. Open Wireshark
