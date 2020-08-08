@@ -28,12 +28,18 @@ Note: If you get [User encapsulation not handled: DLT=147, check your Preference
 
 ## Capturing BLE in scapy
 1. Do not use mkfifo for the filename, it will cause scapy to slow dramatically
-2. ubertooth-btle -f -c /tmp/pipe
-3. Open python
+
+In a terminal, run `ubertooth-btle`:
+
+    ubertooth-btle -f -c /tmp/pipe
+
+3. Open python and run:
+````
 from scapy.all import *
 p = sniff(offline='/tmp/pipe')
+````
 
-p is now an list of the packets captured!
+p is now a list of the packets captured!
 
 ## Sniffing connection data
 
