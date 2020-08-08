@@ -1,4 +1,4 @@
-You can capture BLE in Wireshark with standard Wireshark builds. This guide assumes Linux .
+You can capture BLE in Wireshark with standard Wireshark builds. This guide assumes Linux.
 
 1. Run the command: `mkfifo /tmp/pipe`
 2. Open Wireshark
@@ -25,6 +25,15 @@ Note: If you get [User encapsulation not handled: DLT=147, check your Preference
 6. Under Payload Protocol, enter: btle
 7. Click OK
 8. Click OK
+
+## Capturing BLE in scapy
+1. Do not use mkfifo for the filename, it will cause scapy to slow dramatically
+2. ubertooth-btle -f -c /tmp/pipe
+3. Open python
+from scapy.all import *
+p = sniff(offline='/tmp/pipe')
+
+p is now an list of the packets captured!
 
 ## Sniffing connection data
 
