@@ -6,10 +6,10 @@ Prerequisites
 -------------
 There are some prerequisites that need to be installed before building libbtbb and the Ubertooth tools.  Many of these are available from your operating system's package repositories, for example:
 
-**Debian / Ubuntu**
+**Debian / Ubuntu / Kali**
 ```
 sudo apt-get install cmake libusb-1.0-0-dev make gcc g++ libbluetooth-dev \
-pkg-config libpcap-dev python-numpy python-pyside python-qt4
+  pkg-config python3-numpy python3-qtpy
 ```
 **Fedora / Red Hat**
 ```
@@ -17,9 +17,9 @@ su -c "yum install libusb1-devel make gcc wget tar bluez-libs-devel"
 ```
 **Mac OS X** users can use either MacPorts or Homebrew to install the required packages:
 ```
-brew install libusb wget cmake pkg-config libpcap
+brew install libusb wget cmake pkg-config
 or
-sudo port install libusb wget cmake python27 py27-numpy py27-pyside
+sudo port install libusb wget cmake python38 py38-numpy py38-qtpy
 ```
 
 **FreeBSD** users can install the host tools and library directly from the ports and package system:
