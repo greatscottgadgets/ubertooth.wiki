@@ -5,7 +5,7 @@ If you have questions about using Ubertooth the first places to look are the [[F
 
 If neither of these places hold the answer to your questions you should ask on the [mailing list](https://lists.sourceforge.net/lists/listinfo/ubertooth-general).
 
-Many Ubertooth developers and users are available in #ubertooth on [chat.freenode.net](http://freenode.net/irc_servers.shtml).  Please remember that we work across many timezones and you may need to wait some time for a response to your question.
+Many Ubertooth developers and users are available in the [#ubertooth channel on Discord](https://discord.gg/rsfMw3rsU8). This channel is bridged to [#ubertooth on Libera Chat](https://web.libera.chat/#ubertooth) for folks who are more comfortable with IRC.  Please remember that we work across many timezones and you may need to wait some time for a response to your question.
 
 
 Software Bugs
