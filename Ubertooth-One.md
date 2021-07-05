@@ -24,7 +24,7 @@ Design
 Ubertooth One was designed in [KiCad](http://www.kicad-pcb.org), an open source electronic design automation software package, with surface mount components suitable for [reflow](http://www.sparkfun.com/tutorials/59).
 
 ### Pins and LEDs
-![Ubertooth One diagram](http://ubertooth.sourceforge.net/images/u1_roadmap.png)
+![Ubertooth One diagram](images/u1_roadmap.png)
 
 This diagram shows the location of LEDs and the pins of the expansion connector.
 
