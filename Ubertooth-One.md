@@ -1,6 +1,6 @@
 Ubertooth One is the hardware platform of Project Ubertooth. It supersedes [[Ubertooth Zero]] and is currently the preferred platform.
 
-![Ubertooth One photo](http://ubertooth.sourceforge.net/images/ubertooth-one.jpeg)
+![Ubertooth One photo](images/ubertooth-one.jpeg)
 
 Architecture
 ------------

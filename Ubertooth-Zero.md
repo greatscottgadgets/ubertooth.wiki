@@ -1,6 +1,6 @@
 Ubertooth Zero was the first working prototype hardware platform of Project Ubertooth. It has been superseded by [[Ubertooth One]].
 
-![Ubertooth Zero photo](http://ubertooth.sourceforge.net/images/ubertooth-zero.jpeg)
+![Ubertooth Zero photo](images/ubertooth-zero.jpeg)
 
 Architecture
 ------------

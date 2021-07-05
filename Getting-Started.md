@@ -8,7 +8,7 @@ Ubertooth One is a development platform. The true power of the device is best re
 
 Spectrum Analysis
 -----------------
-![spectrum analyzer screenshot](http://ubertooth.sourceforge.net/images/specan_ui.png)
+![spectrum analyzer screenshot](images/specan_ui.png)
 
 The first thing you should try with a new Ubertooth One is real-time spectrum analysis. Take a look at Jared's [demonstration video](http://www.sharebrained.com/2011/05/24/ubertooth-spectrum-analysis-fun) for a preview.
 
@@ -34,7 +34,7 @@ During operation of ubertooth-specan-ui the RX LED should illuminate, and the US
 
 LAP Sniffing
 ------------
-![ubertooth-lap screenshot](http://ubertooth.sourceforge.net/images/ubertooth-lap.png)
+![ubertooth-lap screenshot](images/ubertooth-lap.png)
 
 Bluetooth packets start with a code that is based on the Lower Address Part (LAP) of a particular Bluetooth Device Address (BD_ADDR). The BD_ADDR is a 48 bit MAC address, just like the MAC address of an Ethernet device. The LAP consists of the lower 24 bits of the BD_ADDR and is the only part of the address that is transmitted with every packet.
 
@@ -73,7 +73,7 @@ For more information on this process, and the challenges involved in monitoring 
 
 Kismet
 ------
-![Kismet-Ubertooth screenshot](http://ubertooth.sourceforge.net/images/kismet.png)
+![Kismet-Ubertooth screenshot](images/kismet.png)
 
 More advanced Bluetooth sniffing has been implemented in the form of a plugin for [Kismet](http://www.kismetwireless.net), the venerable 802.11 monitoring tool. In order to compile the Kismet-Ubertooth plugin, you will need a Kismet source tree matching the installed version. The easiest way to make this work is to uninstall any binary Kismet installation you may have installed and then download the Kismet source and follow the instructions to compile and install from the fresh source code. Once Kismet is installed, follow the instructions in `host/kismet/plugin-ubertooth/README` to install and use the plugin.
 
